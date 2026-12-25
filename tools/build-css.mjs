@@ -61,7 +61,7 @@ function withModes(blocks) {
 }
 
 const header = (theme, what) =>
-    `/* MC Themes: ${theme.name} ${what}. Built by tools/build-css.mjs from frontend/less. Do not edit. */`;
+    `/* Theme Pack: ${theme.name} ${what}. Built by tools/build-css.mjs from frontend/less. Do not edit. */`;
 
 fs.mkdirSync(outDir, {recursive: true});
 

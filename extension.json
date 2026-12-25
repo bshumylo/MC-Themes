@@ -1,7 +1,7 @@
 {
     "module": "McThemes",
     "packageName": "McThemes",
-    "name": "MC Themes",
+    "name": "Theme Pack",
     "description": "Theme pack for EspoCRM: Legacy (light, dark, auto) and Youth (dark) themes, built only on official extension points.",
     "author": "bshumylo",
     "bundled": false,

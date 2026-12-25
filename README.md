@@ -1,4 +1,4 @@
-# MC Themes
+# Theme Pack
 
 **A theme pack for EspoCRM: the Legacy theme (light, dark and auto) and the Youth theme (dark).**
 
@@ -28,7 +28,21 @@ Version **1.0.1** · EspoCRM **≥ 10.1.6** · PHP **≥ 8.3** · AGPL-3.0
 
 ## Upgrading
 
-Upload the new ZIP in **Administration → Extensions**. The selected themes stay. In 1.0.1 the theme *MC Archive* is named *Legacy* and *MC Youth* is named *Youth*; only the names changed, so users who selected them keep them.
+Upload the new ZIP in **Administration → Extensions**. The selected themes stay.
+
+### From MC Themes 1.0.0
+
+Up to 1.0.0 the extension was named *MC Themes*. EspoCRM identifies an extension by its name, so *Theme Pack* cannot replace *MC Themes* as an upgrade. Remove the old extension first:
+
+1. Make a backup. Note which theme the system uses.
+2. Open **Administration → Extensions**, find *MC Themes* and click **Uninstall**.
+3. Install the *Theme Pack* ZIP.
+4. Open **Administration → User Interface → Theme** and select *Legacy* or *Youth*.
+
+Between steps 2 and 4 the system uses the core theme. Users and portals that had an MC theme go back to the system theme, and lead capture forms to the core theme. Users can select their theme again in **Preferences**. The extension stores no other data.
+If you install *Theme Pack* while *MC Themes* is still installed, the install stops before it copies any file and asks you to uninstall *MC Themes* first.
+
+The themes are renamed: *MC Archive* is now *Legacy*, *MC Youth* is now *Youth*.
 
 ## Settings
 

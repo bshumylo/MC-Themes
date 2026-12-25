@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release of MC Themes receives security fixes.
+Only the latest release of Theme Pack (named MC Themes up to 1.0.0) receives security fixes.
 
 ## Reporting a vulnerability
 
