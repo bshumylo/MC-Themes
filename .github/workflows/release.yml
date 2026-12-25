@@ -22,6 +22,21 @@ name: Release
 #     the template builds build/<name>-<version>.zip;
 #   - without package.json: manifest.json, files/ and scripts/ (when present),
 #     LICENSE and README.md are zipped.
+#
+# Version check for EspoCRM admin notifications (optional):
+#   - when extension.json (or manifest.json) has "checkVersionUrl", the job
+#     "pages" publishes <checkVersionUrl>release/latest/index.html with
+#     {"version":"<version>"} on GitHub Pages (Settings -> Pages -> Source:
+#     GitHub Actions). EspoCRM requests
+#     <checkVersionUrl>release/latest/?name=<extension name>, without redirects;
+#   - it runs only on main and only for the latest release, so an old tag
+#     never moves the published version back;
+#   - before the release is created, the job checks that the Pages address
+#     is checkVersionUrl and that the ZIP manifest has the field;
+#   - after the deploy it checks that URL with curl: HTTP 200, no redirect,
+#     the same version;
+#   - each deploy replaces the whole Pages site of the repository: it holds
+#     only this version file.
 
 on:
   push:
@@ -32,8 +47,7 @@ on:
     tags: ['v[0-9]+.[0-9]+.[0-9]+']
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: release
@@ -42,6 +56,12 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
     # GH_TOKEN can write to the repository. It is set only on the steps that
     # call `gh`, so third-party build code (npm ci, node build) cannot read it.
     env:
@@ -76,8 +96,14 @@ jobs:
             echo "::error::Tag $GITHUB_REF_NAME does not match the $version_file version $version"
             exit 1
           fi
+          check_url=$(jq -r '.checkVersionUrl // empty' "$version_file")
+          if [ -n "$check_url" ] && ! [[ "$check_url" =~ ^https://[^[:space:]?#]+/$ ]]; then
+            echo "::error::checkVersionUrl in $version_file must be an https URL that ends with /: $check_url"
+            exit 1
+          fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          echo "check_url=$check_url" >> "$GITHUB_OUTPUT"
 
       - name: Skip if the release exists
         id: exists
@@ -91,6 +117,31 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Check the Pages address
+        if: steps.exists.outputs.exists == 'false' && steps.version.outputs.check_url != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_URL: ${{ steps.version.outputs.check_url }}
+        run: |
+          set -euo pipefail
+          # EspoCRM does not follow redirects, so checkVersionUrl must be the
+          # Pages address itself (exact case, no redirect to a custom domain).
+          # Checked before the release, because the URL ships in the ZIP.
+          if ! pages=$(gh api "repos/$GH_REPO/pages" --jq '[.html_url, .build_type] | @tsv'); then
+            echo "::error::GitHub Pages is not set up. Settings -> Pages -> Source: GitHub Actions."
+            exit 1
+          fi
+          IFS=$'\t' read -r pages_url build_type <<< "$pages"
+          if [ "$build_type" != "workflow" ]; then
+            echo "::error::GitHub Pages source is '$build_type'. Settings -> Pages -> Source: GitHub Actions."
+            exit 1
+          fi
+          if [ "${pages_url%/}" != "${CHECK_URL%/}" ]; then
+            echo "::error::checkVersionUrl ($CHECK_URL) is not the Pages address ($pages_url)"
+            exit 1
+          fi
+          echo "Pages address: $pages_url"
+
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.exists.outputs.exists == 'false' && hashFiles('package.json') != ''
         with:
@@ -102,6 +153,7 @@ jobs:
         if: steps.exists.outputs.exists == 'false'
         env:
           VERSION: ${{ steps.version.outputs.version }}
+          CHECK_URL: ${{ steps.version.outputs.check_url }}
         run: |
           set -euo pipefail
           # The ZIP is always named after the repository: MC-Team-Board -> mc-team-board-<version>.zip
@@ -128,6 +180,13 @@ jobs:
             zip -rq "$zip_path" "${parts[@]}"
           fi
           unzip -l "$zip_path" | tail -n 1
+          if [ -n "$CHECK_URL" ]; then
+            got=$(unzip -p "$zip_path" manifest.json | jq -r '.checkVersionUrl // empty')
+            if [ "$got" != "$CHECK_URL" ]; then
+              echo "::error::manifest.json in $zip_path has checkVersionUrl '$got', expected '$CHECK_URL'"
+              exit 1
+            fi
+          fi
           sha256sum "$zip_path" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "zip=$zip_path" >> "$GITHUB_OUTPUT"
           echo "sha256=$(sha256sum "$zip_path" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
@@ -146,3 +205,154 @@ jobs:
             --title "$TAG" \
             --notes "SHA-256 of $(basename "$ZIP"): \`$SHA256\`" \
             --generate-notes
+
+  version-check:
+    # Decides whether the version check file must be published. It has no
+    # environment, so repositories without "checkVersionUrl" get no Pages
+    # deployment at all.
+    needs: release
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      publish: ${{ steps.check.outputs.publish }}
+      url: ${{ steps.check.outputs.url }}
+      name: ${{ steps.check.outputs.name }}
+    env:
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.release.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read the version check URL
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ -f extension.json ]; then
+            version_file=extension.json
+          else
+            version_file=manifest.json
+          fi
+          url=$(jq -r '.checkVersionUrl // empty' "$version_file")
+          name=$(jq -r .name "$version_file")
+          if [[ "$name" == *$'\n'* ]]; then
+            echo "::error::The name in $version_file has a line break"
+            exit 1
+          fi
+          if [ -z "$url" ]; then
+            echo "::notice::No checkVersionUrl in $version_file. Nothing to publish on Pages."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! [[ "$url" =~ ^https://[^[:space:]?#]+/$ ]]; then
+            echo "::error::checkVersionUrl must be an https URL that ends with /: $url"
+            exit 1
+          fi
+          # Publish only the latest release, so an old tag or run never moves
+          # the published version back. Retry: the API can lag behind.
+          for attempt in 1 2 3 4 5 6; do
+            # An API error prints JSON, not a tag: treat it as unknown and retry.
+            latest=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name 2>/dev/null) || latest=""
+            [[ "$latest" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || latest=""
+            [ "$latest" = "$TAG" ] && break
+            if [ -n "$latest" ]; then
+              newest=$(printf '%s\n%s\n' "${latest#v}" "${TAG#v}" | sort -V | tail -n 1)
+              if [ "$newest" = "${latest#v}" ]; then
+                echo "::notice::The latest release is $latest, newer than $TAG. Nothing to publish on Pages."
+                echo "publish=false" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            fi
+            echo "Attempt $attempt: the latest release is '$latest', not $TAG yet"
+            [ "$attempt" -lt 6 ] && sleep 10
+          done
+          if [ "$latest" != "$TAG" ]; then
+            echo "::error::$TAG is not the latest release ('$latest'). Pages not published."
+            exit 1
+          fi
+          {
+            echo "publish=true"
+            echo "url=$url"
+            echo "name=$name"
+          } >> "$GITHUB_OUTPUT"
+
+  pages:
+    needs: [release, version-check]
+    if: needs.version-check.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    env:
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.release.outputs.tag }}
+      VERSION: ${{ needs.release.outputs.version }}
+      URL: ${{ needs.version-check.outputs.url }}
+      NAME: ${{ needs.version-check.outputs.name }}
+    steps:
+      # A re-run of an old run reuses the version-check outputs, so check again.
+      - name: Check that this is still the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          latest=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)
+          if [ "$latest" != "$TAG" ]; then
+            echo "::error::The latest release is $latest, not $TAG. Pages not published."
+            exit 1
+          fi
+
+      - name: Configure Pages
+        id: configure
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Build the version file
+        env:
+          BASE_URL: ${{ steps.configure.outputs.base_url }}
+        run: |
+          set -euo pipefail
+          # EspoCRM does not follow redirects, so checkVersionUrl must be the
+          # Pages address itself (exact case, no redirect to a custom domain).
+          if [ "${URL%/}" != "${BASE_URL%/}" ]; then
+            echo "::error::checkVersionUrl ($URL) is not the Pages address ($BASE_URL/)"
+            exit 1
+          fi
+          mkdir -p _site/release/latest
+          jq -cn --arg version "$VERSION" '{version: $version}' > _site/release/latest/index.html
+          cat _site/release/latest/index.html
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+      - name: Deploy to Pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Check the published version
+        run: |
+          set -euo pipefail
+          query=$(jq -rn --arg name "$NAME" '$name | @uri')
+          check_url="${URL}release/latest/?name=$query"
+          # curl does not follow redirects here, like EspoCRM. The Pages cache
+          # can serve the old file for a few minutes, so try for up to 10.
+          for attempt in $(seq 1 20); do
+            code=$(curl -sS --connect-timeout 10 --max-time 30 -o body.json -w '%{http_code}' "$check_url" || true)
+            got=$(jq -r '.version? // empty' body.json 2>/dev/null || true)
+            echo "Attempt $attempt: HTTP $code, version '$got'"
+            if [ "$code" = "200" ] && [ "$got" = "$VERSION" ]; then
+              echo "$check_url returns HTTP 200 and version $VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::$check_url does not return version $VERSION with HTTP 200"
+          exit 1
