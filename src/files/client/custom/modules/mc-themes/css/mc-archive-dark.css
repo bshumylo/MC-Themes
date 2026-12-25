@@ -431,6 +431,8 @@
   --mc-focus-ring: rgba(232, 115, 95, 0.35);
   --mc-danger-outline: #f09a88;
   --mc-nav-active-marker: transparent;
+  --mc-error-card-border: #3a342c;
+  --mc-error-card-shadow: none;
 }
 .btn-danger {
   color: var(--mc-danger-outline);
@@ -601,6 +603,38 @@ fieldset[disabled] .dialog-confirm .modal-footer .btn-danger:hover {
 .dialog-confirm .modal-footer .btn-danger[disabled]:hover,
 fieldset[disabled] .dialog-confirm .modal-footer .btn-danger:hover {
   color: var(--btn-danger-color);
+}
+body > .container > .panel.block-center-md.margin-top-2x {
+  margin-top: 12vh;
+  text-align: center;
+  border-color: var(--mc-error-card-border);
+  box-shadow: var(--mc-error-card-shadow);
+}
+body > .container > .panel.block-center-md.margin-top-2x > .panel-body {
+  padding: var(--40px);
+}
+body > .container > .panel.block-center-md.margin-top-2x > .panel-body > h1.text-5em.text-soft {
+  margin: 0 0 var(--18px);
+  color: var(--state-primary-text);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+body > .container > .panel.block-center-md.margin-top-2x > .panel-body > h1.text-5em.text-soft::before {
+  content: "\f1cd" / "";
+  display: block;
+  width: calc(var(--1px) * 56);
+  height: calc(var(--1px) * 56);
+  margin: 0 auto var(--18px);
+  border-radius: 50%;
+  background-color: var(--state-primary-bg);
+  color: var(--state-primary-text);
+  font: 900 calc(var(--1px) * 26) / calc(var(--1px) * 56) 'Font Awesome 6 Free';
+  letter-spacing: 0;
+}
+body > .container > .panel.block-center-md.margin-top-2x > .panel-body > p.text-large {
+  max-width: 30ch;
+  margin: 0 auto;
 }
 body {
   --theme-name: McArchiveDark !important;

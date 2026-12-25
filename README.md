@@ -4,13 +4,14 @@
 
 English · [Українська](README.uk.md)
 
-Version **1.0.1** · EspoCRM **≥ 10.1.6** · PHP **≥ 8.3** · AGPL-3.0
+Version **1.0.3** · EspoCRM **≥ 10.1.6** · PHP **≥ 8.3** · AGPL-3.0
 
 ## What it does
 
 - **Legacy theme.** The name and the colors come from the design system of the tplegacy.net site: warm paper, dark ink and a vermilion seal. Three themes in the list: *Legacy · Light*, *Legacy · Dark* and *Legacy · Auto*. *Auto* follows the light or dark mode of the device and switches when the device switches.
 - **Youth theme.** *Youth*: the colors of the nwet.online site. Black page, dark top bar and side menu, purple buttons and active menu item, mint links. One mode: dark.
 - **Clear main and delete actions.** The main button, also "Create ..." on list pages, is filled. Delete items in menus are red. The delete button is an outline and fills on hover; in a confirmation dialog it is filled red (the core uses that dialog for other confirmations too).
+- **Friendlier error pages.** The "403" and "404" pages take the theme colors: the number in the accent color, a soft card and a life ring icon. The text stays the core text, which you can change in **Administration → Label Manager**.
 - **Readable.** Every main color pair passes WCAG 2.1 AA contrast. Keyboard users get a visible focus ring. Fields are flat, with a thin border and a colored ring when you click in them.
 - **Only official extension points.** The themes use the standard EspoCRM theme metadata and the core CSS variables. No core files are changed. The font is Inter, which EspoCRM already includes; icons stay Font Awesome.
 - **Clean uninstall.** When you remove the extension, the system, users, portals and lead capture forms that used one of its themes go back to a core theme.
@@ -22,7 +23,7 @@ Version **1.0.1** · EspoCRM **≥ 10.1.6** · PHP **≥ 8.3** · AGPL-3.0
 
 ## Installation
 
-1. Download `mc-themes-1.0.1.zip` from [Releases](../../releases/latest). Do not use the automatic "Source code (zip)" file: it cannot be installed.
+1. Download `mc-themes-1.0.3.zip` from [Releases](../../releases/latest). Do not use the automatic "Source code (zip)" file: it cannot be installed.
 2. In EspoCRM, open **Administration → Extensions**, upload the ZIP and click **Install**.
 3. Select a theme in **Administration → User Interface → Theme**. Users can select their own in **Preferences**, unless you disabled user themes.
 

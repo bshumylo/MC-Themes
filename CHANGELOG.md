@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 1.0.3
+
+### Added
+- Error pages "403" and "404" in all themes: the number in the accent color of the theme, a soft centered card and a decorative life ring icon (Font Awesome from the core, hidden from screen readers). CSS only: the page text stays the core label (Label Manager).
+
+### Development
+- The screenshot test also photographs the "404" page and checks that the icon font is loaded.
+
 ## 1.0.2
 
 ### Added

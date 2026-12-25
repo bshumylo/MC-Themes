@@ -1,6 +1,6 @@
 // Screenshot test of the MC themes on a running EspoCRM with the extension installed.
 // It signs in as the admin, switches the admin's theme through the API and saves
-// screenshots of the list view, the record view and the delete confirmation.
+// screenshots of the list view, the record view, the delete confirmation and the 404 page.
 // Run: ESPO_URL=http://127.0.0.1:8080 ESPO_USER=admin ESPO_PASS=... node screenshots.mjs <out-dir>
 // The browser reports page errors; any error makes the exit code 1.
 
@@ -111,6 +111,33 @@ for (const {theme, scheme} of cases) {
         warnings.push(`${label}: no delete dialog screenshot: ${error.message.split('\n')[0]}`);
     }
 
+    // The "404" page (core template errors/404.tpl, the same as 403). A name with a
+    // hyphen is not a valid controller, so the core shows the page without a request.
+    // The theme adds a decorative life ring: check that the icon and its font are there.
+    try {
+        await page.goto(`${base}/#No-Such-Page`);
+        await page.waitForSelector('body > .container h1.text-5em', {timeout: 10000});
+        await page.evaluate(() => document.fonts.ready);
+
+        const icon = await page.evaluate(() => {
+            const before = getComputedStyle(document.querySelector('body > .container h1.text-5em'), '::before');
+
+            return {
+                content: before.content,
+                display: before.display,
+                font: document.fonts.check('900 26px "Font Awesome 6 Free"', '\uf1cd'),
+            };
+        });
+
+        if (!icon.content.includes('\uf1cd') || icon.display !== 'block' || !icon.font) {
+            errors.push(`${label}: no life ring icon on the 404 page: ${JSON.stringify(icon)}`);
+        }
+
+        await page.screenshot({path: path.join(outDir, `${label}-error-404.png`)});
+    } catch (error) {
+        errors.push(`${label}: no 404 page: ${error.message.split('\n')[0]}`);
+    }
+
     await context.close();
 }
 
@@ -128,4 +155,4 @@ if (errors.length) {
     process.exit(1);
 }
 
-console.log(`Saved ${cases.length * 3} screenshots to ${outDir}.`);
+console.log(`Saved ${cases.length * 4} screenshots to ${outDir}.`);

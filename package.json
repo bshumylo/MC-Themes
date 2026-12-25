@@ -1,6 +1,6 @@
 {
   "name": "mc-themes",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Theme pack for EspoCRM: Legacy (light, dark, auto) and Youth (dark) themes, built only on official extension points.",
   "scripts": {
     "sa": "vendor/bin/phpstan",
