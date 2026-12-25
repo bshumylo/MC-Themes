@@ -1,0 +1,90 @@
+<?php
+
+namespace tests\unit\Espo\Modules\McThemes;
+
+use PHPUnit\Framework\TestCase;
+
+/**
+ * Checks that the theme metadata, the stylesheets and the labels agree.
+ */
+class ThemeFilesTest extends TestCase
+{
+    private const array THEMES = [
+        'McArchiveLight' => ['file' => 'mc-archive-light', 'isDark' => false],
+        'McArchiveDark' => ['file' => 'mc-archive-dark', 'isDark' => true],
+        'McArchiveAuto' => ['file' => 'mc-archive-auto', 'isDark' => false],
+        'McYouth' => ['file' => 'mc-youth', 'isDark' => true],
+    ];
+
+    private const string FILES = __DIR__ . '/../../../../../src/files';
+    private const string RESOURCES = self::FILES . '/custom/Espo/Modules/McThemes/Resources';
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function readJson(string $path): array
+    {
+        $this->assertFileExists($path);
+
+        $data = json_decode((string) file_get_contents($path), true, 512, JSON_THROW_ON_ERROR);
+        $this->assertIsArray($data);
+
+        return $data;
+    }
+
+    public function testMetadataPointsToExistingStylesheets(): void
+    {
+        foreach (self::THEMES as $theme => $expected) {
+            $defs = $this->readJson(self::RESOURCES . "/metadata/themes/$theme.json");
+
+            $base = 'client/custom/modules/mc-themes/css/' . $expected['file'];
+
+            $this->assertSame("$base.css", $defs['stylesheet'], $theme);
+            $this->assertSame("$base-iframe.css", $defs['stylesheetIframe'], $theme);
+            $this->assertSame($expected['isDark'], $defs['isDark'], $theme);
+            $this->assertArrayNotHasKey('parent', $defs, "$theme inherits the Espo params");
+
+            foreach (['stylesheet', 'stylesheetIframe'] as $key) {
+                $this->assertFileExists(self::FILES . '/' . $defs[$key], "$theme $key");
+            }
+
+            if (isset($defs['stylesheetIframeFallback']) && str_starts_with($defs['stylesheetIframeFallback'], 'client/custom/')) {
+                $this->assertFileExists(self::FILES . '/' . $defs['stylesheetIframeFallback'], "$theme fallback");
+            }
+        }
+    }
+
+    public function testStylesheetsNameTheirTheme(): void
+    {
+        foreach (self::THEMES as $theme => $expected) {
+            $css = (string) file_get_contents(self::FILES . '/client/custom/modules/mc-themes/css/' . $expected['file'] . '.css');
+
+            $this->assertStringStartsWith('@import url("../../../../css/espo/espo.css");', $css, $theme);
+            $this->assertStringContainsString("--theme-name: $theme !important;", $css, $theme);
+            $this->assertStringNotContainsString('http://', $css, $theme);
+            $this->assertStringNotContainsString('https://', $css, $theme);
+        }
+    }
+
+    public function testAutoHasBothModes(): void
+    {
+        $css = (string) file_get_contents(self::FILES . '/client/custom/modules/mc-themes/css/mc-archive-auto.css');
+
+        $this->assertStringContainsString('@media (prefers-color-scheme: dark)', $css);
+        $this->assertStringContainsString('color-scheme: light;', $css);
+        $this->assertStringContainsString('color-scheme: dark;', $css);
+    }
+
+    public function testLabelsInAllLanguages(): void
+    {
+        foreach (['en_US', 'uk_UA', 'pl_PL'] as $language) {
+            $labels = $this->readJson(self::RESOURCES . "/i18n/$language/Global.json")['themes'] ?? [];
+
+            $this->assertSame(array_keys(self::THEMES), array_keys($labels), $language);
+
+            foreach ($labels as $label) {
+                $this->assertStringStartsWith('MC ', $label, $language);
+            }
+        }
+    }
+}

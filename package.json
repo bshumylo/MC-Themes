@@ -1,6 +1,6 @@
 {
   "name": "mc-themes",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Theme pack for EspoCRM: Archive (light, dark, auto) and Youth (dark) themes, built only on official extension points.",
   "scripts": {
     "sa": "vendor/bin/phpstan",
@@ -13,7 +13,9 @@
     "clear-cache": "php site/clear_cache.php",
     "rebuild": "node build --rebuild",
     "all": "node build --all",
-    "prepare-test": "node build --prepare-test"
+    "prepare-test": "node build --prepare-test",
+    "css": "node tools/build-css.mjs",
+    "contrast": "node tools/check-contrast.mjs"
   },
   "type": "module",
   "author": "bshumylo",
@@ -25,5 +27,8 @@
   "engines": {
     "npm": ">=8",
     "node": "^22.18.0 || >=24.11.0"
+  },
+  "devDependencies": {
+    "less": "^4.9.1"
   }
 }
