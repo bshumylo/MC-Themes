@@ -46,7 +46,7 @@ function rootBlock(mode) {
 // Rules of the core iframe stylesheet (used in the rich text editor and email view).
 function iframeRules(mode) {
     return render(
-        `${coreVars} @import "${mode}/variables.less"; @import "espo/root-variables.less"; @import "espo/fonts.less"; ` +
+        `${coreVars} @import "${mode}/variables.less"; @import "shared/values.less"; @import "espo/root-variables.less"; @import "espo/fonts.less"; ` +
         `@font-path: "${toClient}/fonts"; @import "espo/iframe/iframe.less";`
     );
 }

@@ -29,6 +29,8 @@ const pairs = [
     ['side menu', 'navbar-inverse-link-color', 'navbar-inverse-bg', 4.5],
     ['side menu, active item', 'navbar-inverse-link-color', 'navbar-inverse-link-active-bg', 4.5],
     ['side menu, item on hover', 'navbar-inverse-link-color', 'navbar-inverse-link-hover-bg', 4.5],
+    ['side menu, muted text', 'navbar-inverse-color', 'navbar-inverse-bg', 4.5],
+    ['side menu, icons', 'navbar-inverse-link-icon-color', 'navbar-inverse-bg', 3],
     ['dropdown text', 'text-color', 'dropdown-bg', 4.5],
     ['dialog text', 'text-color', 'modal-content-bg', 4.5],
     ['input text', 'text-color', 'input-bg', 4.5],

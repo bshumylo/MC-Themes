@@ -85,8 +85,29 @@ class ThemeFilesTest extends TestCase
             $this->assertSame(array_keys(self::THEMES), array_keys($labels), $language);
 
             foreach ($labels as $label) {
-                $this->assertStringStartsWith('MC ', $label, $language);
+                $this->assertNotSame('', trim($label), $language);
+                $this->assertStringStartsNotWith('MC ', $label, $language);
             }
+        }
+    }
+
+    /**
+     * Fields are flat in every theme, and no shadow is an opaque black. LESS 4 compiles
+     * the core "rgb(0 0 0 / 4%)" to #000000, which drew a dark line in the fields of 1.0.0.
+     */
+    public function testNoOpaqueBlackShadows(): void
+    {
+        $dir = self::FILES . '/client/custom/modules/mc-themes/css';
+
+        $files = (array) glob("$dir/*.css");
+        $this->assertNotEmpty($files);
+
+        foreach ($files as $path) {
+            $css = (string) file_get_contents((string) $path);
+            $name = basename((string) $path);
+
+            $this->assertDoesNotMatchRegularExpression('/--[a-z-]*shadow:[^;]*(#000000|#000\b|rgb\(0,\s*0,\s*0\))/i', $css, $name);
+            $this->assertStringContainsString('--input-box-shadow: none;', $css, $name);
         }
     }
 }

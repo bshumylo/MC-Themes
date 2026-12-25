@@ -88,7 +88,7 @@ if ($phase === 'installed') {
 
         foreach ($themes as $theme) {
             $label = $language->translateLabel($theme, 'themes', 'Global');
-            $check($label !== $theme && str_starts_with($label, 'MC '), "$lang label of $theme: $label");
+            $check($label !== $theme && $label !== '' && !str_starts_with($label, 'MC '), "$lang label of $theme: $label");
         }
     }
 

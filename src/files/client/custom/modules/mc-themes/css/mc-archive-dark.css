@@ -324,7 +324,7 @@
   --input-bg: #191613;
   --input-border: #7a7266;
   --input-border-focus: #e8735f;
-  --input-box-shadow: inset 0 var(--1px) var(--1px) #000000;
+  --input-box-shadow: none;
   --input-border-focus-rgba: rgba(232, 115, 95, 0.6);
   --input-bg-disabled: #312b25;
   --input-color-disabled: #ada393;
@@ -428,7 +428,9 @@
 :root {
   color-scheme: dark;
   --mc-focus: #e8735f;
+  --mc-focus-ring: rgba(232, 115, 95, 0.35);
   --mc-danger-outline: #f09a88;
+  --mc-nav-active-marker: transparent;
 }
 .btn-danger {
   color: var(--mc-danger-outline);
@@ -491,6 +493,17 @@ fieldset[disabled] .btn-danger:hover {
 a:focus-visible {
   outline: 2px solid var(--mc-focus);
   outline-offset: 2px;
+}
+.form-control:focus,
+.selectize-input.focus,
+.note-editor.note-frame.in-focus {
+  box-shadow: 0 0 0 var(--3px) var(--mc-focus-ring);
+}
+select.form-control.native-select:open {
+  box-shadow: 0 0 0 var(--3px) var(--mc-focus-ring);
+}
+#navbar ul.tabs > li.active > a {
+  box-shadow: inset var(--3px) 0 0 var(--mc-nav-active-marker);
 }
 body {
   --theme-name: McArchiveDark !important;

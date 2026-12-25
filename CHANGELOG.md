@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 1.0.1
+
+### Changed
+- The theme *MC Archive* is now *Legacy* (a nod to tplegacy.net), and *MC Youth* is now *Youth*. Theme names have no "MC" prefix. Only the names changed: the theme ids stay, so users and settings that use them keep them after the upgrade.
+- Theme names are translated: Ukrainian *Спадщина* and *Молодь*, Polish *Dziedzictwo* and *Młodzież*.
+- *Youth*: the top bar and the side menu are dark (#202326), as the nwet.online header. A purple part of a logo is now visible, and entity icon colors keep 3:1 contrast. The active menu item is dark purple with a purple stripe on the left.
+- Fields in all themes are flat: a thin border, no inset shadow, and a colored ring on focus.
+
+### Fixed
+- A dark line at the top of every field. The LESS build turned the core shadow "rgb(0 0 0 / 4%)" into opaque black. A unit test now blocks opaque black shadows.
+
+### Development
+- The contrast check also covers the muted text and the icons of the side menu.
+
 ## 1.0.0
 
 ### Added

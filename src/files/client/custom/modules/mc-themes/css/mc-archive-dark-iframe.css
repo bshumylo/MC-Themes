@@ -323,7 +323,7 @@
   --input-bg: #191613;
   --input-border: #7a7266;
   --input-border-focus: #e8735f;
-  --input-box-shadow: inset 0 var(--1px) var(--1px) #000000;
+  --input-box-shadow: none;
   --input-border-focus-rgba: rgba(232, 115, 95, 0.6);
   --input-bg-disabled: #312b25;
   --input-color-disabled: #ada393;

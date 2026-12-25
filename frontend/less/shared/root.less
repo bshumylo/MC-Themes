@@ -1,9 +1,12 @@
 // The theme root block: core CSS variables computed from the theme's values,
 // plus the MC Themes variables. Imported after a theme's variables.less.
+@import "shared/values.less";
 @import "espo/root-variables.less";
 
 :root {
     color-scheme: @mc-color-scheme;
     --mc-focus: @mc-focus;
+    --mc-focus-ring: fade(@input-border-focus-value, 35%);
     --mc-danger-outline: @mc-danger-outline;
+    --mc-nav-active-marker: @mc-nav-active-marker;
 }

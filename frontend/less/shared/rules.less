@@ -49,3 +49,20 @@ a:focus-visible {
     outline: 2px solid var(--mc-focus);
     outline-offset: 2px;
 }
+
+// Fields: a colored focus ring in place of the core inset shadow and glow.
+.form-control:focus,
+.selectize-input.focus,
+.note-editor.note-frame.in-focus {
+    box-shadow: 0 0 0 var(--3px) var(--mc-focus-ring);
+}
+
+// A separate rule: a browser that does not know :open would drop a whole selector list.
+select.form-control.native-select:open {
+    box-shadow: 0 0 0 var(--3px) var(--mc-focus-ring);
+}
+
+// The active item of the side menu: a stripe on the left (transparent in themes without it).
+#navbar ul.tabs > li.active > a {
+    box-shadow: inset var(--3px) 0 0 var(--mc-nav-active-marker);
+}
