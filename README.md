@@ -23,13 +23,11 @@ Version **0.1.0** · EspoCRM **≥ 10.1.6** · PHP **≥ 8.3** · AGPL-3.0
 
 ## Installation
 
-1. Download the latest `mc-themes-X.Y.Z.zip` from [Releases](../../releases).
-2. In EspoCRM, open **Administration → Extensions**, upload the ZIP and click **Install**.
-3. Select a theme in **Administration → User Interface**, or let each user select one in **Preferences**.
+Not ready to install yet: see *Status* above. Installation steps come with the first release.
 
 ## Upgrading
 
-Upload the new ZIP in **Administration → Extensions**. Your theme selection stays.
+Nothing to upgrade yet.
 
 ## Settings
 
