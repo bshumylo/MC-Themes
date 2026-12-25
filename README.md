@@ -8,8 +8,8 @@ Version **1.0.3** · EspoCRM **≥ 10.1.6** · PHP **≥ 8.3** · AGPL-3.0
 
 ## What it does
 
-- **Legacy theme.** The name and the colors come from the design system of the tplegacy.net site: warm paper, dark ink and a vermilion seal. Three themes in the list: *Legacy · Light*, *Legacy · Dark* and *Legacy · Auto*. *Auto* follows the light or dark mode of the device and switches when the device switches.
-- **Youth theme.** *Youth*: the colors of the nwet.online site. Black page, dark top bar and side menu, purple buttons and active menu item, mint links. One mode: dark.
+- **Legacy theme.** Warm paper, dark ink and a vermilion seal. Three themes in the list: *Legacy · Light*, *Legacy · Dark* and *Legacy · Auto*. *Auto* follows the light or dark mode of the device and switches when the device switches.
+- **Youth theme.** Black page, dark top bar and side menu, purple buttons and active menu item, mint links. One mode: dark.
 - **Clear main and delete actions.** The main button, also "Create ..." on list pages, is filled. Delete items in menus are red. The delete button is an outline and fills on hover; in a confirmation dialog it is filled red (the core uses that dialog for other confirmations too).
 - **Friendlier error pages.** The "403" and "404" pages take the theme colors: the number in the accent color, a soft card and a life ring icon. The text stays the core text, which you can change in **Administration → Label Manager**.
 - **Readable.** Every main color pair passes WCAG 2.1 AA contrast. Keyboard users get a visible focus ring. Fields are flat, with a thin border and a colored ring when you click in them.
