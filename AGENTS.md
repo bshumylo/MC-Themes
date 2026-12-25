@@ -35,7 +35,7 @@ These instructions are for all AI agents. Do not add a `CLAUDE.md`: Claude Code 
 A push to `main` that changes the version in `extension.json` publishes a release automatically.
 
 - `extension.json` and `package.json` must have the same version.
-- `checkVersionUrl` in `extension.json` must be the exact GitHub Pages address with a trailing slash. EspoCRM does not follow redirects. `tools/manifest-extras.mjs` adds it to the package manifest; the release workflow publishes `release/latest/` there.
+- `checkVersionUrl` in `extension.json` must be the exact GitHub Pages address with a trailing slash. EspoCRM does not follow redirects. `tools/manifest-extras.mjs` adds it to the package manifest; the release workflow publishes `release/latest/` there. Each deploy replaces the whole Pages site, so do not put other pages on GitHub Pages of this repository.
 - Finish all checks before the version change is merged: the merge is the release.
 - A successful build does not prove that the extension works. Install the ZIP on a test instance, test the change and check the logs.
 

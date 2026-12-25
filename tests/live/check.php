@@ -86,12 +86,16 @@ if ($phase === 'installed') {
     // EspoCRM stores checkVersionUrl from the manifest and uses it for the
     // "new extension version" admin notification.
     $params = json_decode((string) file_get_contents(dirname(__DIR__, 2) . '/extension.json'), true);
+    $check(is_array($params) && is_string($params['name'] ?? null), 'extension.json is readable');
+    $name = $params['name'] ?? '';
+    $expectedUrl = $params['checkVersionUrl'] ?? null;
+    $check(is_string($expectedUrl) && $expectedUrl !== '', 'extension.json has checkVersionUrl');
     $extension = $entityManager->getRDBRepositoryByClass(Extension::class)
-        ->where(['name' => $params['name'], 'isInstalled' => true])
+        ->where(['name' => $name, 'isInstalled' => true])
         ->findOne();
-    $check($extension !== null, "extension {$params['name']} is installed");
+    $check($extension !== null, "extension $name is installed");
     $check(
-        $extension !== null && $extension->get('checkVersionUrl') === $params['checkVersionUrl'],
+        $extension !== null && is_string($expectedUrl) && $extension->get('checkVersionUrl') === $expectedUrl,
         'checkVersionUrl is stored: ' . var_export($extension?->get('checkVersionUrl'), true)
     );
 

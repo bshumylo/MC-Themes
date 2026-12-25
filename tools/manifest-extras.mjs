@@ -7,29 +7,32 @@
  * checks `<checkVersionUrl>release/latest/?name=<extension name>` for a newer
  * version (admin notifications).
  *
- * Run by build.js after `node build --extension`. It fails the build (exit
- * code 1) when the package or the URL is wrong, so a release never ships a
- * manifest without the field.
+ * Run by build.js after `node build --extension`. It throws when the field,
+ * the URL or the package is wrong, so a release never ships a manifest
+ * without the field.
  */
 import fs from 'fs';
 import AdmZip from 'adm-zip';
 
-const camelCaseToHyphen = value => value.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+// The same rules as espo-extension-tools (helpers.camelCaseToHyphen, package file).
+const camelCaseToHyphen = value => value.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
+
+export function packageFile(cwd = process.cwd()) {
+    const params = JSON.parse(fs.readFileSync(`${cwd}/extension.json`, 'utf8'));
+    const packageJson = fs.existsSync(`${cwd}/test-package.json`) ? 'test-package.json' : 'package.json';
+    const version = JSON.parse(fs.readFileSync(`${cwd}/${packageJson}`, 'utf8')).version;
+
+    return `${cwd}/build/${camelCaseToHyphen(params.packageName ?? params.module)}-${version}.zip`;
+}
 
 export function addManifestExtras(cwd = process.cwd()) {
-    const params = JSON.parse(fs.readFileSync(`${cwd}/extension.json`, 'utf8'));
-    const version = JSON.parse(fs.readFileSync(`${cwd}/package.json`, 'utf8')).version;
-    const url = params.checkVersionUrl;
-
-    if (url === undefined) {
-        return;
-    }
+    const url = JSON.parse(fs.readFileSync(`${cwd}/extension.json`, 'utf8')).checkVersionUrl;
 
     if (typeof url !== 'string' || !/^https:\/\/[^\s?#]+\/$/.test(url)) {
         throw new Error(`extension.json: "checkVersionUrl" must be an https URL that ends with "/": ${url}`);
     }
 
-    const file = `${cwd}/build/${camelCaseToHyphen(params.packageName ?? params.module)}-${version}.zip`;
+    const file = packageFile(cwd);
 
     if (!fs.existsSync(file)) {
         throw new Error(`Package not found: ${file}`);

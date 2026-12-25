@@ -108,7 +108,8 @@ jobs:
           # EspoCRM takes checkVersionUrl from the package manifest (admin notifications).
           url=$(node -p "require('./extension.json').checkVersionUrl")
           unzip -p "build/mc-themes-$version.zip" manifest.json | jq -e --arg url "$url" --arg version "$version" \
-            '.checkVersionUrl == $url and .version == $version and .name == "Theme Pack"'
+            '.checkVersionUrl == $url and .version == $version and .name == "Theme Pack"' \
+            || { unzip -p "build/mc-themes-$version.zip" manifest.json; echo "::error::manifest.json must have checkVersionUrl $url, version $version, name Theme Pack"; exit 1; }
 
   styles:
     name: Theme styles
