@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 1.0.2
+
+### Added
+- EspoCRM shows an admin notification when a new *Theme Pack* version is out. The package manifest has "checkVersionUrl"; each release publishes the latest version on GitHub Pages. EspoCRM checks it once a day.
+
+### Development
+- The build adds "checkVersionUrl" from extension.json to the package manifest; the template does not copy this field.
+- The release workflow publishes release/latest on GitHub Pages and checks the address with curl. CI checks the field in the package and on a test install.
+
 ## 1.0.1
 
 ### Changed

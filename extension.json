@@ -4,6 +4,7 @@
     "name": "Theme Pack",
     "description": "Theme pack for EspoCRM: Legacy (light, dark, auto) and Youth (dark) themes, built only on official extension points.",
     "author": "bshumylo",
+    "checkVersionUrl": "https://bshumylo.github.io/MC-Themes/",
     "bundled": false,
     "acceptableVersions": [
         ">=10.1.6"
@@ -12,5 +13,5 @@
         ">=8.3"
     ],
     "scripts": [],
-    "version": "1.0.1"
+    "version": "1.0.2"
 }

@@ -105,6 +105,10 @@ jobs:
           test -f "build/mc-themes-$version.zip"
           unzip -l "build/mc-themes-$version.zip" | tail -n 3
           unzip -l "build/mc-themes-$version.zip" | grep -q "Modules/McThemes/Resources/module.json"
+          # EspoCRM takes checkVersionUrl from the package manifest (admin notifications).
+          url=$(node -p "require('./extension.json').checkVersionUrl")
+          unzip -p "build/mc-themes-$version.zip" manifest.json | jq -e --arg url "$url" --arg version "$version" \
+            '.checkVersionUrl == $url and .version == $version and .name == "Theme Pack"'
 
   styles:
     name: Theme styles

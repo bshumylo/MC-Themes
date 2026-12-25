@@ -44,6 +44,10 @@ If you install *Theme Pack* while *MC Themes* is still installed, the install st
 
 The themes are renamed: *MC Archive* is now *Legacy*, *MC Youth* is now *Youth*.
 
+### New version notifications
+
+From 1.0.2, EspoCRM shows a notification in **Administration** when a new *Theme Pack* version is out. EspoCRM checks once a day (scheduled job "Check for New Versions of Installed Extensions", cron must run). The option is in **Administration → Notifications** and is on by default. The check sends only the extension name to bshumylo.github.io (see "Security").
+
 ## Settings
 
 The themes have no settings of their own. The colors are fixed; a color change comes with a new version. The core theme options (side or top navbar) work as in the core themes.
@@ -58,7 +62,8 @@ Known limits:
 ## Security
 
 - The extension adds only stylesheets, theme metadata and labels: no API, no entry points, no access to records.
-- No external fonts, scripts or CDN requests.
+- No external fonts, scripts or CDN requests in the browser.
+- The version check is made by the EspoCRM server (core code), not by the extension: one request a day to bshumylo.github.io with the extension name. GitHub sees the IP address of your server. To turn it off, clear the option in **Administration → Notifications**.
 - The uninstall script changes only theme fields that point to an MC theme.
 
 ## For developers
