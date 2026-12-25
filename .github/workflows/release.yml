@@ -127,8 +127,13 @@ jobs:
           # EspoCRM does not follow redirects, so checkVersionUrl must be the
           # Pages address itself (exact case, no redirect to a custom domain).
           # Checked before the release, because the URL ships in the ZIP.
-          if ! pages_url=$(gh api "repos/$GH_REPO/pages" --jq .html_url); then
+          if ! pages=$(gh api "repos/$GH_REPO/pages" --jq '[.html_url, .build_type] | @tsv'); then
             echo "::error::GitHub Pages is not set up. Settings -> Pages -> Source: GitHub Actions."
+            exit 1
+          fi
+          IFS=$'\t' read -r pages_url build_type <<< "$pages"
+          if [ "$build_type" != "workflow" ]; then
+            echo "::error::GitHub Pages source is '$build_type'. Settings -> Pages -> Source: GitHub Actions."
             exit 1
           fi
           if [ "${pages_url%/}" != "${CHECK_URL%/}" ]; then
@@ -251,7 +256,9 @@ jobs:
           # Publish only the latest release, so an old tag or run never moves
           # the published version back. Retry: the API can lag behind.
           for attempt in 1 2 3 4 5 6; do
-            latest=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name || true)
+            # An API error prints JSON, not a tag: treat it as unknown and retry.
+            latest=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name 2>/dev/null) || latest=""
+            [[ "$latest" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || latest=""
             [ "$latest" = "$TAG" ] && break
             if [ -n "$latest" ]; then
               newest=$(printf '%s\n%s\n' "${latest#v}" "${TAG#v}" | sort -V | tail -n 1)
@@ -262,7 +269,7 @@ jobs:
               fi
             fi
             echo "Attempt $attempt: the latest release is '$latest', not $TAG yet"
-            sleep 10
+            [ "$attempt" -lt 6 ] && sleep 10
           done
           if [ "$latest" != "$TAG" ]; then
             echo "::error::$TAG is not the latest release ('$latest'). Pages not published."
