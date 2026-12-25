@@ -4,6 +4,7 @@ parameters:
     treatPhpDocTypesAsCertain: false
     paths:
         - src/files/custom
+        - src/scripts
     reportUnmatchedIgnoredErrors: false
     scanDirectories:
         - site/application

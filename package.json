@@ -1,29 +1,29 @@
 {
-  "name": "espocrm-ext-{@nameHyphen}",
-  "version": "0.0.1",
-  "description": "",
+  "name": "mc-themes",
+  "version": "0.1.0",
+  "description": "Theme pack for EspoCRM: Archive (light, dark, auto) and Youth (dark) themes, built only on official extension points.",
   "scripts": {
     "sa": "vendor/bin/phpstan",
     "unit-tests": "vendor/bin/phpunit",
-    "integration-tests": "node build --copy && node build --composer-install && cd site && php vendor/bin/phpunit tests/integration/Espo/Modules/{@name}",
+    "integration-tests": "node build --copy && node build --composer-install && cd site && php vendor/bin/phpunit tests/integration/Espo/Modules/McThemes",
     "copy": "node build --copy",
     "composer-install": "node build --composer-install",
     "sync": "node build --copy && node build --composer-install",
     "extension": "node build --extension",
     "clear-cache": "php site/clear_cache.php",
     "rebuild": "node build --rebuild",
-    "require": "node build --require",
     "all": "node build --all",
     "prepare-test": "node build --prepare-test"
   },
   "type": "module",
-  "author": "{@author}",
+  "author": "bshumylo",
+  "license": "AGPL-3.0-or-later",
   "dependencies": {
-    "espo-extension-tools": "github:espocrm/extension-tools#0.6.0",
-    "fs-extra": "^9.0.0"
+    "espo-extension-tools": "github:espocrm/extension-tools#0.5.0",
+    "fs-extra": "^11.4.1"
   },
   "engines": {
     "npm": ">=8",
-    "node": ">=18"
+    "node": "^22.18.0 || >=24.11.0"
   }
 }
