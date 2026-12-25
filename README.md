@@ -50,7 +50,7 @@ npm run sa              # static analysis (phpstan)
 npm run unit-tests      # unit tests (phpunit)
 ```
 
-**Releases.** Raise the version in `extension.json` and `package.json` and merge it into `main`. The workflow [.github/workflows/release.yml](.github/workflows/release.yml) creates the release `vX.Y.Z` with `mc-themes-X.Y.Z.zip` automatically. See [CHANGELOG.md](CHANGELOG.md) for the history.
+**Releases.** Raise the version in `extension.json` and `package.json` and merge it into `main`. The release workflow (`.github/workflows/release.yml`, added before the first theme version) creates the release `vX.Y.Z` with `mc-themes-X.Y.Z.zip` automatically. See [CHANGELOG.md](CHANGELOG.md) for the history.
 
 ## Author and license
 
