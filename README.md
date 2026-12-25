@@ -4,7 +4,7 @@
 
 English · [Українська](README.uk.md)
 
-Version **1.0.3** · EspoCRM **≥ 10.1.6** · PHP **≥ 8.3** · AGPL-3.0
+EspoCRM **≥ 10.1.6** · PHP **≥ 8.3** · AGPL-3.0
 
 ## What it does
 
@@ -23,31 +23,11 @@ Version **1.0.3** · EspoCRM **≥ 10.1.6** · PHP **≥ 8.3** · AGPL-3.0
 
 ## Installation
 
-1. Download `mc-themes-1.0.3.zip` from [Releases](../../releases/latest). Do not use the automatic "Source code (zip)" file: it cannot be installed.
+1. Download `mc-themes-X.Y.Z.zip` from the [latest release](../../releases/latest). Do not use the automatic "Source code (zip)" file: it cannot be installed.
 2. In EspoCRM, open **Administration → Extensions**, upload the ZIP and click **Install**.
 3. Select a theme in **Administration → User Interface → Theme**. Users can select their own in **Preferences**, unless you disabled user themes.
 
-## Upgrading
-
-From *Theme Pack* 1.0.1 or later: upload the new ZIP in **Administration → Extensions**. The selected themes stay.
-
-### From MC Themes 1.0.0
-
-Up to 1.0.0 the extension was named *MC Themes*. EspoCRM identifies an extension by its name, so *Theme Pack* cannot replace *MC Themes* as an upgrade. Remove the old extension first:
-
-1. Make a backup. Note which theme the system uses.
-2. Open **Administration → Extensions**, find *MC Themes* and click **Uninstall**.
-3. In the menu of the *MC Themes* entry, click **Remove**: the entry leaves the list, so nobody installs it again by mistake. Then install the *Theme Pack* ZIP.
-4. Open **Administration → User Interface → Theme** and select *Legacy* or *Youth*.
-
-Between steps 2 and 4 the system uses the core theme. Users and portals that had an MC theme go back to the system theme, and lead capture forms to the core theme. Users can select their theme and their menu position (side or top) again in **Preferences**. The extension stores no other data.
-If you install *Theme Pack* while *MC Themes* is still installed, the install stops before it copies any file and asks you to uninstall *MC Themes* first.
-
-The themes are renamed: *MC Archive* is now *Legacy*, *MC Youth* is now *Youth*.
-
-### New version notifications
-
-From 1.0.2, EspoCRM shows a notification in **Administration** when a new *Theme Pack* version is out. EspoCRM checks once a day (scheduled job "Check for New Versions of Installed Extensions", cron must run). The option is in **Administration → Notifications** and is on by default. A notification shows about 1–2 days after a release. The first check after you install 1.0.2 only stores the current version, so the first notification comes with 1.0.3. The check sends only the extension name to bshumylo.github.io (see "Security").
+To update, upload the new ZIP the same way. The selected themes stay. EspoCRM shows a notification in **Administration** when a new version is out.
 
 ## Settings
 
@@ -64,8 +44,8 @@ Known limits:
 
 - The extension adds only stylesheets, theme metadata and labels: no API, no entry points, no access to records.
 - No external fonts, scripts or CDN requests in the browser.
-- The version check is made by the EspoCRM server (core code), not by the extension: one request a day to bshumylo.github.io with the extension name. GitHub sees the IP address of your server. To turn it off, clear the option in **Administration → Notifications** (this turns off the check for all extensions). Up to 1.0.1 the core sent the same request to its default server, s.espocrm.com.
-- The uninstall script changes only theme fields that point to an MC theme.
+- The version check is made by the EspoCRM server (core code), not by the extension: one request a day to bshumylo.github.io with the extension name. GitHub sees the IP address of your server. To turn it off, clear the option in **Administration → Notifications** (this turns off the check for all extensions).
+- The uninstall script changes only theme fields that point to one of its themes.
 
 ## For developers
 
@@ -85,7 +65,7 @@ If `npm ci` stops with a "git packages disabled" error, run `npm ci --ignore-scr
 
 **How it works.** Each theme is a `metadata/themes/<Theme>.json` file and a stylesheet in `client/custom/modules/mc-themes/css`. A stylesheet imports the core `espo.css` and sets the core CSS variables, the same way the core *Dark* theme does. The variables are built from the core LESS sources (`root-variables.less`) with the theme's values in `frontend/less/<theme>/variables.less`, so every derived color (hover, active, borders) follows the core rules. The built CSS is committed; CI checks that it matches the LESS sources.
 
-**Tests.** CI installs a clean EspoCRM 10.1.6 with MySQL, installs the extension, checks the themes (`tests/live/check.php`), saves screenshots of every theme as a build artifact, uninstalls the extension and checks that nothing points to an MC theme.
+**Tests.** CI installs a clean EspoCRM 10.1.6 with MySQL, installs the extension, checks the themes (`tests/live/check.php`), saves screenshots of every theme as a build artifact, uninstalls the extension and checks that nothing points to its themes.
 
 **Releases.** Raise the version in `extension.json` and `package.json` and merge it into `main`. The workflow [.github/workflows/release.yml](.github/workflows/release.yml) creates the release `vX.Y.Z` with `mc-themes-X.Y.Z.zip` automatically. See [CHANGELOG.md](CHANGELOG.md) for the history.
 
