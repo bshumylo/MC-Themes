@@ -50,7 +50,7 @@ npm run sa              # статичний аналіз (phpstan)
 npm run unit-tests      # модульні тести (phpunit)
 ```
 
-**Релізи.** Підніміть версію в `extension.json` і `package.json` та злийте зміну в `main`. Workflow релізу (`.github/workflows/release.yml`, додається перед першою версією тем) автоматично створює реліз `vX.Y.Z` з `mc-themes-X.Y.Z.zip`. Історія змін: [CHANGELOG.md](CHANGELOG.md).
+**Релізи.** Підніміть версію в `extension.json` і `package.json` та злийте зміну в `main`. Workflow [.github/workflows/release.yml](.github/workflows/release.yml) автоматично створює реліз `vX.Y.Z` з `mc-themes-X.Y.Z.zip`. Історія змін: [CHANGELOG.md](CHANGELOG.md).
 
 ## Автор і ліцензія
 
