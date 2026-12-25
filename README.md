@@ -1,19 +1,19 @@
-# MC Themes
+# Theme Pack
 
-**A theme pack for EspoCRM: the Archive theme (light, dark and auto) and the Youth theme (dark).**
+**A theme pack for EspoCRM: the Legacy theme (light, dark and auto) and the Youth theme (dark).**
 
 English · [Українська](README.uk.md)
 
-Version **1.0.0** · EspoCRM **≥ 10.1.6** · PHP **≥ 8.3** · AGPL-3.0
+Version **1.0.1** · EspoCRM **≥ 10.1.6** · PHP **≥ 8.3** · AGPL-3.0
 
 ## What it does
 
-- **Archive theme.** Colors from the design system of the tplegacy.net site: warm paper, dark ink and a vermilion seal. Three themes in the list: *MC Archive · Light*, *MC Archive · Dark* and *MC Archive · Auto*. *Auto* follows the light or dark mode of the device and switches when the device switches.
-- **Youth theme.** *MC Youth*: the colors of the nwet.online site. Black page, purple menu and buttons, mint links. One mode: dark.
-- **Clear delete button.** The main button is filled. The delete button is an outline and fills only on hover, so the two buttons never look the same.
-- **Readable.** Every main color pair passes WCAG 2.1 AA contrast. Keyboard users get a visible focus ring.
+- **Legacy theme.** The name and the colors come from the design system of the tplegacy.net site: warm paper, dark ink and a vermilion seal. Three themes in the list: *Legacy · Light*, *Legacy · Dark* and *Legacy · Auto*. *Auto* follows the light or dark mode of the device and switches when the device switches.
+- **Youth theme.** *Youth*: the colors of the nwet.online site. Black page, dark top bar and side menu, purple buttons and active menu item, mint links. One mode: dark.
+- **Clear main and delete actions.** The main button, also "Create ..." on list pages, is filled. Delete items in menus are red. The delete button is an outline and fills on hover; in a confirmation dialog it is filled red (the core uses that dialog for other confirmations too).
+- **Readable.** Every main color pair passes WCAG 2.1 AA contrast. Keyboard users get a visible focus ring. Fields are flat, with a thin border and a colored ring when you click in them.
 - **Only official extension points.** The themes use the standard EspoCRM theme metadata and the core CSS variables. No core files are changed. The font is Inter, which EspoCRM already includes; icons stay Font Awesome.
-- **Clean uninstall.** When you remove the extension, the system, users, portals and lead capture forms that used an MC theme go back to a core theme.
+- **Clean uninstall.** When you remove the extension, the system, users, portals and lead capture forms that used one of its themes go back to a core theme.
 
 ## Requirements
 
@@ -22,13 +22,27 @@ Version **1.0.0** · EspoCRM **≥ 10.1.6** · PHP **≥ 8.3** · AGPL-3.0
 
 ## Installation
 
-1. Download `mc-themes-1.0.0.zip` from [Releases](../../releases/latest). Do not use the automatic "Source code (zip)" file: it cannot be installed.
+1. Download `mc-themes-1.0.1.zip` from [Releases](../../releases/latest). Do not use the automatic "Source code (zip)" file: it cannot be installed.
 2. In EspoCRM, open **Administration → Extensions**, upload the ZIP and click **Install**.
 3. Select a theme in **Administration → User Interface → Theme**. Users can select their own in **Preferences**, unless you disabled user themes.
 
 ## Upgrading
 
-Upload the new ZIP in **Administration → Extensions**. The selected themes stay.
+From *Theme Pack* 1.0.1 or later: upload the new ZIP in **Administration → Extensions**. The selected themes stay.
+
+### From MC Themes 1.0.0
+
+Up to 1.0.0 the extension was named *MC Themes*. EspoCRM identifies an extension by its name, so *Theme Pack* cannot replace *MC Themes* as an upgrade. Remove the old extension first:
+
+1. Make a backup. Note which theme the system uses.
+2. Open **Administration → Extensions**, find *MC Themes* and click **Uninstall**.
+3. In the menu of the *MC Themes* entry, click **Remove**: the entry leaves the list, so nobody installs it again by mistake. Then install the *Theme Pack* ZIP.
+4. Open **Administration → User Interface → Theme** and select *Legacy* or *Youth*.
+
+Between steps 2 and 4 the system uses the core theme. Users and portals that had an MC theme go back to the system theme, and lead capture forms to the core theme. Users can select their theme and their menu position (side or top) again in **Preferences**. The extension stores no other data.
+If you install *Theme Pack* while *MC Themes* is still installed, the install stops before it copies any file and asks you to uninstall *MC Themes* first.
+
+The themes are renamed: *MC Archive* is now *Legacy*, *MC Youth* is now *Youth*.
 
 ## Settings
 
@@ -36,9 +50,10 @@ The themes have no settings of their own. The colors are fixed; a color change c
 
 Known limits:
 
-- *MC Archive · Auto* tells EspoCRM that it is a light theme. In dark mode of the device, the code editors in Administration (formulas, templates) stay light, and chart labels in dashlets stay dark.
-- In *MC Archive · Auto*, emails and rich text in view mode are always on a light background, so emails with their own colors stay readable. In the dark themes, an email with its own colors is shown on a light background, as in the core dark theme.
+- *Legacy · Auto* tells EspoCRM that it is a light theme. In dark mode of the device, the code editors in Administration (formulas, templates) stay light, and chart labels in dashlets stay dark.
+- In *Legacy · Auto*, emails and rich text in view mode are always on a light background, so emails with their own colors stay readable. In the dark themes, an email with its own colors is shown on a light background, as in the core dark theme.
 - The themes load the core stylesheet of your EspoCRM. After an EspoCRM upgrade, a browser can keep the old core stylesheet for a while. A hard refresh (Ctrl+F5) loads the new one.
+- The filled "Create ..." button and the red delete items are found by the action names of the core (create, quickCreate, delete, quickRemove, remove, removeRelated). If a new EspoCRM version changes them, these items look as in the core theme again. Buttons of other extensions get the colors only if they use the same actions.
 
 ## Security
 

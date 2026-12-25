@@ -215,6 +215,27 @@ jobs:
           npm ci --ignore-scripts
           node build --extension
 
+      # Up to 1.0.0 the extension was named "MC Themes". EspoCRM finds an extension by
+      # its name, so the install must stop while MC Themes is installed (BeforeInstall.php).
+      - name: Install guard against MC Themes 1.0.0
+        working-directory: ${{ env.ESPO_DIR }}
+        env:
+          OLD_ZIP_SHA256: 068a8f60228b2b64c737817097ae963aed1d7795226f68a796f00f2627e09866
+        run: |
+          curl -sSLf -o "$RUNNER_TEMP/mc-themes-1.0.0.zip" "https://github.com/${GITHUB_REPOSITORY}/releases/download/v1.0.0/mc-themes-1.0.0.zip"
+          echo "${OLD_ZIP_SHA256}  $RUNNER_TEMP/mc-themes-1.0.0.zip" | sha256sum -c -
+          php command.php extension --file="$RUNNER_TEMP/mc-themes-1.0.0.zip"
+          new_zip="$GITHUB_WORKSPACE/build/mc-themes-$(node -p "require('$GITHUB_WORKSPACE/extension.json').version").zip"
+          php command.php extension --file="$new_zip" > "$RUNNER_TEMP/guard.log" 2>&1 || true
+          cat "$RUNNER_TEMP/guard.log"
+          grep -q 'Uninstall the "MC Themes" extension first' "$RUNNER_TEMP/guard.log"
+          php command.php extension --list > "$RUNNER_TEMP/list.log"
+          grep -q "Name: MC Themes" "$RUNNER_TEMP/list.log"
+          if grep -q "Name: Theme Pack" "$RUNNER_TEMP/list.log"; then echo "::error::Theme Pack was installed next to MC Themes"; exit 1; fi
+          php command.php extension -u --name="MC Themes"
+          test ! -d client/custom/modules/mc-themes
+          php command.php extension --list | grep -q "No extensions."
+
       - name: Install the extension
         working-directory: ${{ env.ESPO_DIR }}
         run: php command.php extension --file="$GITHUB_WORKSPACE/build/mc-themes-$(node -p "require('$GITHUB_WORKSPACE/extension.json').version").zip"
@@ -244,7 +265,7 @@ jobs:
 
       - name: Uninstall the extension
         working-directory: ${{ env.ESPO_DIR }}
-        run: php command.php extension -u --name="MC Themes"
+        run: php command.php extension -u --name="Theme Pack"
 
       - name: Check the clean uninstall
         working-directory: ${{ env.ESPO_DIR }}

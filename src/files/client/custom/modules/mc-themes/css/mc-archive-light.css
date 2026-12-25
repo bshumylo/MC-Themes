@@ -1,5 +1,5 @@
 @import url("../../../../css/espo/espo.css");
-/* MC Themes: McArchiveLight stylesheet. Built by tools/build-css.mjs from frontend/less. Do not edit. */
+/* Theme Pack: McArchiveLight stylesheet. Built by tools/build-css.mjs from frontend/less. Do not edit. */
 :root {
   --1px: 0.0625rem;
   --2px: 0.125rem;
@@ -324,7 +324,7 @@
   --input-bg: #fbf8f2;
   --input-border: #8a8173;
   --input-border-focus: #c1362b;
-  --input-box-shadow: inset 0 var(--1px) var(--1px) #000000;
+  --input-box-shadow: none;
   --input-border-focus-rgba: rgba(193, 54, 43, 0.6);
   --input-bg-disabled: #eae2d3;
   --input-color-disabled: #6b645a;
@@ -428,7 +428,9 @@
 :root {
   color-scheme: light;
   --mc-focus: #c1362b;
+  --mc-focus-ring: rgba(193, 54, 43, 0.35);
   --mc-danger-outline: #8f241b;
+  --mc-nav-active-marker: transparent;
 }
 .btn-danger {
   color: var(--mc-danger-outline);
@@ -491,6 +493,114 @@ fieldset[disabled] .btn-danger:hover {
 a:focus-visible {
   outline: 2px solid var(--mc-focus);
   outline-offset: 2px;
+}
+.form-control:focus,
+.selectize-input.focus,
+.note-editor.note-frame.in-focus {
+  box-shadow: 0 0 0 var(--3px) var(--mc-focus-ring);
+}
+select.form-control.native-select:open {
+  box-shadow: 0 0 0 var(--3px) var(--mc-focus-ring);
+}
+#navbar ul.tabs > li.active > a {
+  box-shadow: inset var(--3px) 0 0 var(--mc-nav-active-marker);
+}
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]) {
+  color: var(--btn-primary-color);
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-border);
+}
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]):focus,
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]).focus {
+  color: var(--btn-primary-color);
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-border);
+}
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]):hover {
+  color: var(--btn-primary-color);
+  background-color: var(--btn-primary-hover-bg);
+  border-color: var(--btn-primary-hover-border);
+}
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]):active:hover,
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]).active:hover,
+.open > .dropdown-toggle.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]) {
+  color: var(--btn-primary-color);
+  background-color: var(--btn-primary-active-bg);
+  border-color: var(--btn-primary-active-border);
+}
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]):active,
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]).active,
+.open > .dropdown-toggle.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]) {
+  background-image: none;
+}
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]).disabled:hover,
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"])[disabled]:hover,
+fieldset[disabled] .main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]):hover {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-border);
+}
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]) .badge {
+  color: var(--btn-primary-bg);
+  background-color: var(--btn-primary-color);
+}
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]) > .fa,
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]) > .far,
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]) > .fas {
+  color: inherit;
+}
+.dropdown-menu > li > a:is([data-action="delete"], [data-action="quickRemove"], [data-action="remove"], [data-action="removeRelated"]) {
+  color: var(--state-danger-text);
+}
+.dropdown-menu > li > a:is([data-action="delete"], [data-action="quickRemove"], [data-action="remove"], [data-action="removeRelated"]):hover,
+.dropdown-menu > li > a:is([data-action="delete"], [data-action="quickRemove"], [data-action="remove"], [data-action="removeRelated"]):focus {
+  color: var(--state-danger-text);
+  background-color: var(--state-danger-bg);
+}
+.dropdown-menu > li > a:is([data-action="delete"], [data-action="quickRemove"], [data-action="remove"], [data-action="removeRelated"]) .item-icon {
+  color: var(--state-danger-text) !important;
+}
+.dialog-confirm .modal-footer .btn-danger {
+  color: var(--btn-danger-color);
+  background-color: var(--btn-danger-bg);
+  border-color: var(--btn-danger-border);
+}
+.dialog-confirm .modal-footer .btn-danger:focus,
+.dialog-confirm .modal-footer .btn-danger.focus {
+  color: var(--btn-danger-color);
+  background-color: var(--btn-danger-bg);
+  border-color: var(--btn-danger-border);
+}
+.dialog-confirm .modal-footer .btn-danger:hover {
+  color: var(--btn-danger-color);
+  background-color: var(--btn-danger-hover-bg);
+  border-color: var(--btn-danger-hover-border);
+}
+.dialog-confirm .modal-footer .btn-danger:active:hover,
+.dialog-confirm .modal-footer .btn-danger.active:hover,
+.open > .dropdown-toggle.dialog-confirm .modal-footer .btn-danger {
+  color: var(--btn-danger-color);
+  background-color: var(--btn-danger-active-bg);
+  border-color: var(--btn-danger-active-border);
+}
+.dialog-confirm .modal-footer .btn-danger:active,
+.dialog-confirm .modal-footer .btn-danger.active,
+.open > .dropdown-toggle.dialog-confirm .modal-footer .btn-danger {
+  background-image: none;
+}
+.dialog-confirm .modal-footer .btn-danger.disabled:hover,
+.dialog-confirm .modal-footer .btn-danger[disabled]:hover,
+fieldset[disabled] .dialog-confirm .modal-footer .btn-danger:hover {
+  background-color: var(--btn-danger-bg);
+  border-color: var(--btn-danger-border);
+}
+.dialog-confirm .modal-footer .btn-danger .badge {
+  color: var(--btn-danger-bg);
+  background-color: var(--btn-danger-color);
+}
+.dialog-confirm .modal-footer .btn-danger.disabled:hover,
+.dialog-confirm .modal-footer .btn-danger[disabled]:hover,
+fieldset[disabled] .dialog-confirm .modal-footer .btn-danger:hover {
+  color: var(--btn-danger-color);
 }
 body {
   --theme-name: McArchiveLight !important;

@@ -1,6 +1,6 @@
 <?php
 /**
- * Live check of MC Themes on a real EspoCRM installation.
+ * Live check of Theme Pack on a real EspoCRM installation.
  *
  * Usage, from the EspoCRM root folder:
  *   php /path/to/check.php installed    # after the extension is installed
@@ -88,7 +88,7 @@ if ($phase === 'installed') {
 
         foreach ($themes as $theme) {
             $label = $language->translateLabel($theme, 'themes', 'Global');
-            $check($label !== $theme && str_starts_with($label, 'MC '), "$lang label of $theme: $label");
+            $check($label !== $theme && $label !== '' && !str_starts_with($label, 'MC '), "$lang label of $theme: $label");
         }
     }
 

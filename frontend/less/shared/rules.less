@@ -49,3 +49,85 @@ a:focus-visible {
     outline: 2px solid var(--mc-focus);
     outline-offset: 2px;
 }
+
+// Fields: a colored focus ring in place of the core inset shadow and glow.
+.form-control:focus,
+.selectize-input.focus,
+.note-editor.note-frame.in-focus {
+    box-shadow: 0 0 0 var(--3px) var(--mc-focus-ring);
+}
+
+// A separate rule: a browser that does not know :open would drop a whole selector list.
+select.form-control.native-select:open {
+    box-shadow: 0 0 0 var(--3px) var(--mc-focus-ring);
+}
+
+// The active item of the side menu: a stripe on the left (transparent in themes without it).
+#navbar ul.tabs > li.active > a {
+    box-shadow: inset var(--3px) 0 0 var(--mc-nav-active-marker);
+}
+
+// The main action of a list page ("Create ...") is the filled primary button.
+// The core draws it as a default button; GitHub Primer and Material give each
+// view one filled primary action.
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]) {
+    .button-variant-espo(
+        var(--btn-primary-color);
+        var(--btn-primary-bg);
+        var(--btn-primary-border);
+        var(--btn-primary-hover-bg);
+        var(--btn-primary-active-bg);
+        var(--btn-primary-hover-border);
+        var(--btn-primary-active-border)
+    );
+
+    // The core grays icons in default buttons; the "+" takes the button text color.
+    > .fa,
+    > .far,
+    > .fas {
+        color: inherit;
+    }
+}
+
+// Destructive items in dropdown menus (record, row, mass action and relationship
+// menus): red text and icon, and a red tint on hover, as the "danger" item of
+// GitHub Primer's ActionList. The tint keeps the red text readable (4.5:1).
+@mc-danger-items: ~'[data-action="delete"], [data-action="quickRemove"], [data-action="remove"], [data-action="removeRelated"]';
+
+.dropdown-menu > li > a:is(@{mc-danger-items}) {
+    color: var(--state-danger-text);
+
+    &:hover,
+    &:focus {
+        color: var(--state-danger-text);
+        background-color: var(--state-danger-bg);
+    }
+
+    // The core colors menu icons gray with a long :has() selector.
+    .item-icon {
+        color: var(--state-danger-text) !important;
+    }
+}
+
+// In a confirmation dialog (the core Ui.confirm, class "dialog-confirm") the red
+// button is the main action, so it is filled. Other modals also use the danger
+// style for their main button (Select, Update, Export...): those stay an outline.
+.dialog-confirm .modal-footer .btn-danger {
+    .button-variant-espo(
+        var(--btn-danger-color);
+        var(--btn-danger-bg);
+        var(--btn-danger-border);
+        var(--btn-danger-hover-bg);
+        var(--btn-danger-active-bg);
+        var(--btn-danger-hover-border);
+        var(--btn-danger-active-border)
+    );
+
+    &.disabled,
+    &[disabled],
+    fieldset[disabled] & {
+        &:hover {
+            color: var(--btn-danger-color);
+        }
+    }
+}

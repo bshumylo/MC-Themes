@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+## 1.0.1
+
+### Changed
+- The extension is now named *Theme Pack* (was *MC Themes*). EspoCRM identifies an extension by its name, so uninstall *MC Themes* 1.0.0 before you install *Theme Pack* (see README, "From MC Themes 1.0.0"). A script stops the install while *MC Themes* is still installed.
+- The theme *MC Archive* is now *Legacy* (a nod to tplegacy.net), and *MC Youth* is now *Youth*. Theme names have no "MC" prefix. The theme ids stay the same.
+- Theme names are translated: Ukrainian *Спадщина* and *Молодь*, Polish *Dziedzictwo* and *Młodzież*.
+- *Youth*: the top bar and the side menu are dark (#202326), as the nwet.online header. A purple part of a logo is now visible, and entity icon colors keep 3:1 contrast. The active menu item is dark purple with a purple stripe on the left.
+- The main action of a list page ("Create ...") is a filled primary button in all themes.
+- Delete items in menus (record, row, mass action, relationship) are red, with a red tint on hover. In a confirmation dialog the red button is filled; elsewhere, other modals included, it stays an outline.
+- Fields in all themes are flat: a thin border, no inset shadow, and a colored ring on focus.
+
+### Fixed
+- A dark line at the top of every field. The LESS build turned the core shadow "rgb(0 0 0 / 4%)" into opaque black. A unit test now blocks opaque black shadows.
+
+### Development
+- The contrast check also covers the muted text and the icons of the side menu.
+
 ## 1.0.0
 
 ### Added
