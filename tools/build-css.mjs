@@ -78,12 +78,19 @@ for (const theme of themes) {
         `body {\n  --theme-name: ${theme.name} !important;\n}`,
     ].join('\n');
 
-    // The iframe stylesheet holds all its rules: the first mode's rules, then
-    // the other mode's variables only.
-    const iframeFirst = await iframeRules(theme.modes[0]);
-    const iframe = [header(theme, 'iframe stylesheet'), theme.modes.length > 1 ? withModes([iframeFirst, roots[1]]) : iframeFirst].join('\n');
-
     fs.writeFileSync(path.join(outDir, `${theme.file}.css`), main + '\n');
+
+    // Auto uses the light iframe stylesheet: EspoCRM treats Auto as light
+    // (isDark false), so it never applies the light fallback for emails with
+    // their own colors. A light iframe keeps such emails readable.
+    if (theme.modes.length > 1) {
+        console.log(`Built ${theme.file}.css`);
+
+        continue;
+    }
+
+    const iframe = [header(theme, 'iframe stylesheet'), await iframeRules(theme.modes[0])].join('\n');
+
     fs.writeFileSync(path.join(outDir, `${theme.file}-iframe.css`), iframe + '\n');
     console.log(`Built ${theme.file}.css and ${theme.file}-iframe.css`);
 }

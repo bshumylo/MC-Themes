@@ -368,7 +368,7 @@
   --panel-primary-bg: #f1cec7;
   --panel-success-bg: #ddebdd;
   --panel-danger-bg: #f4d9d3;
-  --panel-warning-bg: #f9eabb;
+  --panel-warning-bg: #f3e3c4;
   --panel-info-bg: #d9e5ee;
   --panel-default-text: #6b645a;
   --panel-primary-text: #a82c22;
@@ -380,7 +380,7 @@
   --panel-primary-border: #f1cec7;
   --panel-danger-border: #f4d9d3;
   --panel-success-border: #ddebdd;
-  --panel-warning-border: #f9eabb;
+  --panel-warning-border: #f3e3c4;
   --panel-info-border: #d9e5ee;
   --panel-heading-height: var(--30px);
   --panel-heading-font-size: var(--15px);

@@ -40,7 +40,9 @@ class ThemeFilesTest extends TestCase
             $base = 'client/custom/modules/mc-themes/css/' . $expected['file'];
 
             $this->assertSame("$base.css", $defs['stylesheet'], $theme);
-            $this->assertSame("$base-iframe.css", $defs['stylesheetIframe'], $theme);
+            // Auto uses the light iframe stylesheet (see tools/build-css.mjs).
+            $iframe = $theme === 'McArchiveAuto' ? 'client/custom/modules/mc-themes/css/mc-archive-light' : $base;
+            $this->assertSame("$iframe-iframe.css", $defs['stylesheetIframe'], $theme);
             $this->assertSame($expected['isDark'], $defs['isDark'], $theme);
             $this->assertArrayNotHasKey('parent', $defs, "$theme inherits the Espo params");
 

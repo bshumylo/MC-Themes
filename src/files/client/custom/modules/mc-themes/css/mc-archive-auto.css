@@ -369,7 +369,7 @@
   --panel-primary-bg: #f1cec7;
   --panel-success-bg: #ddebdd;
   --panel-danger-bg: #f4d9d3;
-  --panel-warning-bg: #f9eabb;
+  --panel-warning-bg: #f3e3c4;
   --panel-info-bg: #d9e5ee;
   --panel-default-text: #6b645a;
   --panel-primary-text: #a82c22;
@@ -381,7 +381,7 @@
   --panel-primary-border: #f1cec7;
   --panel-danger-border: #f4d9d3;
   --panel-success-border: #ddebdd;
-  --panel-warning-border: #f9eabb;
+  --panel-warning-border: #f3e3c4;
   --panel-info-border: #d9e5ee;
   --panel-heading-height: var(--30px);
   --panel-heading-font-size: var(--15px);
@@ -800,7 +800,7 @@
   --panel-primary-bg: #40211d;
   --panel-success-bg: #1f3324;
   --panel-danger-bg: #4a2722;
-  --panel-warning-bg: #f9eabb;
+  --panel-warning-bg: #3a2e17;
   --panel-info-bg: #1c2630;
   --panel-default-text: #ada393;
   --panel-primary-text: #f09a88;
@@ -812,7 +812,7 @@
   --panel-primary-border: #40211d;
   --panel-danger-border: #4a2722;
   --panel-success-border: #1f3324;
-  --panel-warning-border: #f9eabb;
+  --panel-warning-border: #3a2e17;
   --panel-info-border: #1c2630;
   --panel-heading-height: var(--30px);
   --panel-heading-font-size: var(--15px);
@@ -910,6 +910,14 @@ fieldset[disabled] .btn-danger:hover {
 .btn-danger[disabled]:hover,
 fieldset[disabled] .btn-danger:hover {
   color: var(--mc-danger-outline);
+}
+.btn-danger .badge {
+  color: var(--panel-bg);
+  background-color: var(--mc-danger-outline);
+}
+.btn-danger:hover .badge {
+  color: var(--btn-danger-bg);
+  background-color: var(--btn-danger-color);
 }
 .btn:focus-visible,
 a:focus-visible {

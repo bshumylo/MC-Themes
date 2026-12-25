@@ -9,6 +9,7 @@
 - Theme *MC Youth* (dark). Colors from the nwet.online site.
 - Delete buttons are an outline and fill on hover, so they never look like the filled main button.
 - A visible focus ring for keyboard users.
+- *MC Archive · Auto* shows emails and rich text on a light background, so emails with their own colors stay readable.
 - Theme names in English, Ukrainian and Polish.
 - Uninstall resets the system theme, user preferences, portals and lead capture forms that used an MC theme.
 

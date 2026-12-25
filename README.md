@@ -36,8 +36,9 @@ The themes have no settings of their own. The colors are fixed; a color change c
 
 Known limits:
 
-- *MC Archive · Auto* tells EspoCRM that it is a light theme. In dark mode of the device, the code editors in Administration (formulas, templates) stay light.
-- An email with its own colors is shown on a light background in the dark themes, as in the core dark theme.
+- *MC Archive · Auto* tells EspoCRM that it is a light theme. In dark mode of the device, the code editors in Administration (formulas, templates) stay light, and chart labels in dashlets stay dark.
+- Emails and rich text are always shown on a light background in *MC Archive · Auto*, so emails with their own colors stay readable. In the dark themes, an email with its own colors is shown on a light background, as in the core dark theme.
+- The themes load the core stylesheet of your EspoCRM. After an EspoCRM upgrade, a browser can keep the old core stylesheet for a while. A hard refresh (Ctrl+F5) loads the new one.
 
 ## Security
 

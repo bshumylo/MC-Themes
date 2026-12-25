@@ -1,6 +1,6 @@
 {
     "stylesheet": "client/custom/modules/mc-themes/css/mc-archive-auto.css",
-    "stylesheetIframe": "client/custom/modules/mc-themes/css/mc-archive-auto-iframe.css",
+    "stylesheetIframe": "client/custom/modules/mc-themes/css/mc-archive-light-iframe.css",
     "logo": "client/img/logo-light.svg",
     "textColor": "#23201b",
     "chartGridColor": "#e2d9ca",

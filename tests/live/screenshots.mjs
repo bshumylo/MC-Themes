@@ -74,12 +74,19 @@ for (const {theme, scheme} of cases) {
     await page.fill('#field-userName', user);
     await page.fill('#field-password', pass);
     await page.click('#btn-login');
-    await page.waitForSelector('#navbar', {timeout: 30000});
+    await page.waitForSelector('#navbar .navbar', {timeout: 30000});
 
-    const applied = await page.evaluate(() =>
-        getComputedStyle(document.body).getPropertyValue('--theme-name').trim());
+    // The app applies a user theme after start, so wait for the stylesheet.
+    try {
+        await page.waitForFunction(
+            name => getComputedStyle(document.body).getPropertyValue('--theme-name').trim() === name,
+            theme,
+            {timeout: 15000}
+        );
+    } catch (error) {
+        const applied = await page.evaluate(() =>
+            getComputedStyle(document.body).getPropertyValue('--theme-name').trim());
 
-    if (applied !== theme) {
         errors.push(`${label}: --theme-name is "${applied}", expected "${theme}"`);
     }
 
@@ -108,7 +115,9 @@ for (const {theme, scheme} of cases) {
 }
 
 await browser.close();
-await api('PUT', `Preferences/${me.id}`, {theme: null});
+
+// Leave an MC theme on the admin, so the uninstall test checks the reset.
+await api('PUT', `Preferences/${me.id}`, {theme: 'McYouth', themeParams: {navbar: 'side'}});
 
 if (warnings.length) {
     console.log(warnings.join('\n'));

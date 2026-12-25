@@ -68,6 +68,10 @@ if ($phase === 'installed') {
             }
         }
 
+        if ($theme === 'McArchiveAuto') {
+            $check(str_ends_with($defs['stylesheetIframe'], 'mc-archive-light-iframe.css'), 'Auto uses the light iframe stylesheet');
+        }
+
         if (isset($defs['stylesheetIframeFallback'])) {
             $check(is_file($defs['stylesheetIframeFallback']), "$theme iframe fallback file exists");
         }
@@ -117,6 +121,7 @@ if ($phase === 'installed') {
 
     $preferences = $entityManager->getRepositoryByClass(Preferences::class)->getById($admin->getId());
     $check(!$preferences->get('theme'), 'admin theme is empty (system theme): ' . var_export($preferences->get('theme'), true));
+    $check(!$preferences->get('themeParams'), 'admin theme params are empty');
 
     $portal = $entityManager->getRDBRepositoryByClass(Portal::class)->where(['name' => 'MC test portal'])->findOne();
     $check($portal !== null && !$portal->get('theme'), 'test portal theme is empty (system theme)');

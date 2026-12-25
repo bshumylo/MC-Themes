@@ -30,6 +30,17 @@
             color: var(--mc-danger-outline);
         }
     }
+
+    // The core mixin colors the badge with the button background, which is transparent here.
+    .badge {
+        color: var(--panel-bg);
+        background-color: var(--mc-danger-outline);
+    }
+
+    &:hover .badge {
+        color: var(--btn-danger-bg);
+        background-color: var(--btn-danger-color);
+    }
 }
 
 // A visible focus ring for keyboard users (WCAG 2.4.7).

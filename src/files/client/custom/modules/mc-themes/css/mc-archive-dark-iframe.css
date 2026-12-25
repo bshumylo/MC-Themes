@@ -368,7 +368,7 @@
   --panel-primary-bg: #40211d;
   --panel-success-bg: #1f3324;
   --panel-danger-bg: #4a2722;
-  --panel-warning-bg: #f9eabb;
+  --panel-warning-bg: #3a2e17;
   --panel-info-bg: #1c2630;
   --panel-default-text: #ada393;
   --panel-primary-text: #f09a88;
@@ -380,7 +380,7 @@
   --panel-primary-border: #40211d;
   --panel-danger-border: #4a2722;
   --panel-success-border: #1f3324;
-  --panel-warning-border: #f9eabb;
+  --panel-warning-border: #3a2e17;
   --panel-info-border: #1c2630;
   --panel-heading-height: var(--30px);
   --panel-heading-font-size: var(--15px);

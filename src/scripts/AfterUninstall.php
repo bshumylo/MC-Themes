@@ -65,6 +65,7 @@ class AfterUninstall
             ->select(['id'])
             ->where([
                 'type' => [
+                    User::TYPE_SUPER_ADMIN,
                     User::TYPE_ADMIN,
                     User::TYPE_REGULAR,
                     User::TYPE_PORTAL,
