@@ -1,14 +1,16 @@
 {
-    "module": "{@name}",
-    "name": "{@nameLabel}",
-    "description": "{@description}",
-    "author": "{@author}",
-    "bundled": {@bundled},
+    "module": "McThemes",
+    "packageName": "McThemes",
+    "name": "MC Themes",
+    "description": "Theme pack for EspoCRM: Archive (light, dark, auto) and Youth (dark) themes, built only on official extension points.",
+    "author": "bshumylo",
+    "bundled": false,
     "acceptableVersions": [
-        ">=9.3.0"
+        ">=10.1.6"
     ],
     "php": [
         ">=8.3"
     ],
-    "scripts": []
+    "scripts": [],
+    "version": "0.1.0"
 }

@@ -1,13 +1,13 @@
 {
     "espocrm": {
         "repository": "https://github.com/espocrm/espocrm.git",
-        "branch": "stable"
+        "branch": "10.1.6"
     },
     "database": {
         "host": "localhost",
         "port": null,
         "charset": "utf8mb4",
-        "dbname": "ext-{@nameHyphen}",
+        "dbname": "ext-mc-themes",
         "user": "root",
         "password": "",
         "platform": "Mysql"
@@ -16,7 +16,7 @@
         "language": "en_US",
         "defaultOwner": "www-data",
         "defaultGroup": "www-data",
-        "siteUrl": "http://localhost/ext-{@nameHyphen}/site",
+        "siteUrl": "http://localhost/ext-mc-themes/site",
         "adminUsername": "admin",
         "adminPassword": "1"
     }

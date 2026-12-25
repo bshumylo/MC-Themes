@@ -3,7 +3,7 @@
         "paths": {
             "*": ["./site/client/src/*"],
             "modules/crm/*": ["./site/client/modules/crm/src/*"],
-            "modules/{@nameHyphen}/*": ["./src/files/client/custom/modules/{@nameHyphen}/src/*"]
+            "modules/mc-themes/*": ["./src/files/client/custom/modules/mc-themes/src/*"]
         },
         "module": "ES6",
         "target": "ES2018",
@@ -22,7 +22,7 @@
         "useDefineForClassFields": true
     },
     "include": [
-        "src/files/client/custom/modules/{@nameHyphen}/src",
+        "src/files/client/custom/modules/mc-themes/src",
         "site/client/src/global.d.ts"
     ]
 }

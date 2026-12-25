@@ -9,3 +9,11 @@
 /vendor
 /.phpunit.result.cache
 /composer.phar
+/.idea/
+/.vscode/
+
+# Local passwords and settings
+.env
+
+# Personal Claude Code settings
+/.claude/settings.local.json
