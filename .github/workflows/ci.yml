@@ -105,3 +105,147 @@ jobs:
           test -f "build/mc-themes-$version.zip"
           unzip -l "build/mc-themes-$version.zip" | tail -n 3
           unzip -l "build/mc-themes-$version.zip" | grep -q "Modules/McThemes/Resources/module.json"
+
+  styles:
+    name: Theme styles
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The LESS sources of the same pinned EspoCRM release as the test job.
+      - name: Checkout EspoCRM 10.1.6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: espocrm/espocrm
+          ref: 8925273f41e988bedee6780d0d128bf6cde34295 # 10.1.6
+          path: site
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            frontend/less/
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Fetch GitHub dependencies over HTTPS
+        run: |
+          git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+          git config --global --add url."https://github.com/".insteadOf "git@github.com:"
+
+      - name: Install build tools
+        run: npm ci --ignore-scripts
+
+      # The committed stylesheets must match the LESS sources.
+      - name: Stylesheets are up to date
+        run: |
+          npm run css
+          git diff --exit-code -- src/files/client/custom/modules/mc-themes/css
+
+      - name: Contrast (WCAG AA)
+        run: npm run contrast
+
+      - name: Language files
+        run: python3 .github/scripts/i18n_check.py .
+
+  # Integration test: a real EspoCRM 10.1.6 with MySQL, the extension installed,
+  # checked, photographed and uninstalled.
+  live:
+    name: Install test
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-root
+          MYSQL_DATABASE: espocrm
+          MYSQL_USER: espocrm
+          MYSQL_PASSWORD: ci-espocrm
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-root"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      ESPO_VERSION: 10.1.6
+      ESPO_SHA256: f610f141b5880064c1ce295152fe53768e580758c5c3a7b11c284627ab7c1476
+      DB_HOST: 127.0.0.1
+      DB_NAME: espocrm
+      DB_USER: espocrm
+      DB_PASS: ci-espocrm
+      ADMIN_PASS: ci-admin-only
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          extensions: gd, curl, openssl, mbstring, intl, zip, pdo_mysql, exif
+          ini-values: memory_limit=1024M
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      # The release package, checked against a pinned checksum.
+      - name: Download EspoCRM ${{ env.ESPO_VERSION }}
+        run: |
+          curl -sSLf -o espo.zip "https://github.com/espocrm/espocrm/releases/download/${ESPO_VERSION}/EspoCRM-${ESPO_VERSION}.zip"
+          echo "${ESPO_SHA256}  espo.zip" | sha256sum -c -
+          unzip -q espo.zip -d "$RUNNER_TEMP"
+          echo "ESPO_DIR=$RUNNER_TEMP/EspoCRM-${ESPO_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Install EspoCRM
+        run: bash tests/live/install-espo.sh "$ESPO_DIR"
+
+      - name: Fetch GitHub dependencies over HTTPS
+        run: |
+          git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+          git config --global --add url."https://github.com/".insteadOf "git@github.com:"
+
+      - name: Build the extension
+        run: |
+          npm ci --ignore-scripts
+          node build --extension
+
+      - name: Install the extension
+        working-directory: ${{ env.ESPO_DIR }}
+        run: php command.php extension --file="$GITHUB_WORKSPACE/build/mc-themes-$(node -p "require('$GITHUB_WORKSPACE/extension.json').version").zip"
+
+      - name: Check the installed themes
+        working-directory: ${{ env.ESPO_DIR }}
+        run: php "$GITHUB_WORKSPACE/tests/live/check.php" installed
+
+      - name: Screenshots
+        working-directory: ${{ env.ESPO_DIR }}
+        run: |
+          php -S 127.0.0.1:8080 -t public "$GITHUB_WORKSPACE/tests/live/router.php" > "$RUNNER_TEMP/php-server.log" 2>&1 &
+          cd "$GITHUB_WORKSPACE/tests/live"
+          npm init -y > /dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.66.1
+          npx playwright install --with-deps chromium
+          ESPO_URL=http://127.0.0.1:8080 ESPO_USER=admin ESPO_PASS="$ADMIN_PASS" node screenshots.mjs "$RUNNER_TEMP/screenshots"
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots
+          path: ${{ runner.temp }}/screenshots
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Uninstall the extension
+        working-directory: ${{ env.ESPO_DIR }}
+        run: php command.php extension -u --name="MC Themes"
+
+      - name: Check the clean uninstall
+        working-directory: ${{ env.ESPO_DIR }}
+        run: php "$GITHUB_WORKSPACE/tests/live/check.php" uninstalled

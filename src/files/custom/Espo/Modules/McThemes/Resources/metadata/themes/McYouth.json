@@ -1,0 +1,36 @@
+{
+    "stylesheet": "client/custom/modules/mc-themes/css/mc-youth.css",
+    "stylesheetIframe": "client/custom/modules/mc-themes/css/mc-youth-iframe.css",
+    "stylesheetIframeFallback": "client/css/espo/espo-iframe.css",
+    "logo": "client/img/logo.svg",
+    "textColor": "#ffffff",
+    "chartGridColor": "#3a3e44",
+    "chartTickColor": "#2a2d31",
+    "chartSuccessColor": "#00fa9d",
+    "chartColorList": [
+        "#00fa9d",
+        "#a99bff",
+        "#ffc24d",
+        "#ff6b7a",
+        "#5ac8fa",
+        "#7b61ff",
+        "#66ffc4",
+        "#ff9f43",
+        "#a3a7ad"
+    ],
+    "chartColorAlternativeList": [
+        "#00fa9d",
+        "#a99bff",
+        "#ffc24d",
+        "#ff6b7a",
+        "#5ac8fa"
+    ],
+    "calendarColors": {
+        "": "#a58dc7a0",
+        "bg": "#2a2d31b3",
+        "Meeting": "#5a3ff7",
+        "Call": "#d6334a",
+        "Task": "#007a52"
+    },
+    "isDark": true
+}

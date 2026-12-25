@@ -4,17 +4,16 @@
 
 English · [Українська](README.uk.md)
 
-Version **0.1.0** · EspoCRM **≥ 10.1.6** · PHP **≥ 8.3** · AGPL-3.0
-
-> **Status: in development.** This version holds only the repository setup. The themes are not in the package yet.
+Version **1.0.0** · EspoCRM **≥ 10.1.6** · PHP **≥ 8.3** · AGPL-3.0
 
 ## What it does
 
-- **Archive theme.** Colors from the design system of the tplegacy.net site. Three modes: *Light*, *Dark* and *Auto*. *Auto* follows the light or dark mode of the device.
-- **Youth theme.** Colors from the nwet.online site. One mode: *Dark*.
-- **Only official extension points.** The themes use the standard EspoCRM theme metadata and CSS variables. No core files are changed.
-- **One shared style.** All themes use one stylesheet. Only the colors are different.
-- **Clean uninstall.** When you remove the extension, users and the system go back to a core theme.
+- **Archive theme.** Colors from the design system of the tplegacy.net site: warm paper, dark ink and a vermilion seal. Three themes in the list: *MC Archive · Light*, *MC Archive · Dark* and *MC Archive · Auto*. *Auto* follows the light or dark mode of the device and switches when the device switches.
+- **Youth theme.** *MC Youth*: the colors of the nwet.online site. Black page, purple menu and buttons, mint links. One mode: dark.
+- **Clear delete button.** The main button is filled. The delete button is an outline and fills only on hover, so the two buttons never look the same.
+- **Readable.** Every main color pair passes WCAG 2.1 AA contrast. Keyboard users get a visible focus ring.
+- **Only official extension points.** The themes use the standard EspoCRM theme metadata and the core CSS variables. No core files are changed. The font is Inter, which EspoCRM already includes; icons stay Font Awesome.
+- **Clean uninstall.** When you remove the extension, the system, users, portals and lead capture forms that used an MC theme go back to a core theme.
 
 ## Requirements
 
@@ -23,20 +22,29 @@ Version **0.1.0** · EspoCRM **≥ 10.1.6** · PHP **≥ 8.3** · AGPL-3.0
 
 ## Installation
 
-Not ready to install yet: see *Status* above. Installation steps come with the first release.
+1. Download `mc-themes-1.0.0.zip` from [Releases](../../releases/latest). Do not use the automatic "Source code (zip)" file: it cannot be installed.
+2. In EspoCRM, open **Administration → Extensions**, upload the ZIP and click **Install**.
+3. Select a theme in **Administration → User Interface → Theme**. Users can select their own in **Preferences**, unless you disabled user themes.
 
 ## Upgrading
 
-Nothing to upgrade yet.
+Upload the new ZIP in **Administration → Extensions**. The selected themes stay.
 
 ## Settings
 
-The themes have no settings of their own. You select a theme in **Administration → User Interface** or in the user's **Preferences**. The colors are fixed; a color change comes with a new version.
+The themes have no settings of their own. The colors are fixed; a color change comes with a new version. The core theme options (side or top navbar) work as in the core themes.
+
+Known limits:
+
+- *MC Archive · Auto* tells EspoCRM that it is a light theme. In dark mode of the device, the code editors in Administration (formulas, templates) stay light, and chart labels in dashlets stay dark.
+- In *MC Archive · Auto*, emails and rich text in view mode are always on a light background, so emails with their own colors stay readable. In the dark themes, an email with its own colors is shown on a light background, as in the core dark theme.
+- The themes load the core stylesheet of your EspoCRM. After an EspoCRM upgrade, a browser can keep the old core stylesheet for a while. A hard refresh (Ctrl+F5) loads the new one.
 
 ## Security
 
-- The extension adds only styles and theme metadata: no API, no entry points, no access to records.
-- No external fonts, scripts or CDN requests. The themes use the Inter font that EspoCRM already includes.
+- The extension adds only stylesheets, theme metadata and labels: no API, no entry points, no access to records.
+- No external fonts, scripts or CDN requests.
+- The uninstall script changes only theme fields that point to an MC theme.
 
 ## For developers
 
@@ -46,9 +54,17 @@ The themes have no settings of their own. You select a theme in **Administration
 npm ci --ignore-scripts
 node build --all        # full development site
 node build --extension  # installable ZIP in build/ (mc-themes-<version>.zip)
+npm run css             # build the stylesheets from frontend/less (needs the site/ folder)
+npm run contrast        # WCAG AA contrast check of the built stylesheets
 npm run sa              # static analysis (phpstan)
 npm run unit-tests      # unit tests (phpunit)
 ```
+
+If `npm ci` stops with a "git packages disabled" error, run `npm ci --ignore-scripts --allow-git=all`.
+
+**How it works.** Each theme is a `metadata/themes/<Theme>.json` file and a stylesheet in `client/custom/modules/mc-themes/css`. A stylesheet imports the core `espo.css` and sets the core CSS variables, the same way the core *Dark* theme does. The variables are built from the core LESS sources (`root-variables.less`) with the theme's values in `frontend/less/<theme>/variables.less`, so every derived color (hover, active, borders) follows the core rules. The built CSS is committed; CI checks that it matches the LESS sources.
+
+**Tests.** CI installs a clean EspoCRM 10.1.6 with MySQL, installs the extension, checks the themes (`tests/live/check.php`), saves screenshots of every theme as a build artifact, uninstalls the extension and checks that nothing points to an MC theme.
 
 **Releases.** Raise the version in `extension.json` and `package.json` and merge it into `main`. The workflow [.github/workflows/release.yml](.github/workflows/release.yml) creates the release `vX.Y.Z` with `mc-themes-X.Y.Z.zip` automatically. See [CHANGELOG.md](CHANGELOG.md) for the history.
 

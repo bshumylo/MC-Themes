@@ -1,0 +1,51 @@
+// Rules shared by all MC themes. They use CSS variables only, so one copy
+// serves every theme and both modes of Auto.
+@import (reference) "espo/mixins.less";
+
+// Destructive actions: an outline until hover. In EspoCRM the filled red
+// button appears mostly in the confirmation dialog, so the theme's filled
+// primary button never looks like a delete button.
+.btn-danger {
+    .button-variant-espo(
+        var(--mc-danger-outline);
+        transparent;
+        var(--mc-danger-outline);
+        var(--btn-danger-hover-bg);
+        var(--btn-danger-active-bg);
+        var(--btn-danger-hover-border);
+        var(--btn-danger-active-border)
+    );
+
+    &:hover,
+    &:active:hover,
+    &.active:hover,
+    .open > .dropdown-toggle& {
+        color: var(--btn-danger-color);
+    }
+
+    &.disabled,
+    &[disabled],
+    fieldset[disabled] & {
+        &:hover {
+            color: var(--mc-danger-outline);
+        }
+    }
+
+    // The core mixin colors the badge with the button background, which is transparent here.
+    .badge {
+        color: var(--panel-bg);
+        background-color: var(--mc-danger-outline);
+    }
+
+    &:hover .badge {
+        color: var(--btn-danger-bg);
+        background-color: var(--btn-danger-color);
+    }
+}
+
+// A visible focus ring for keyboard users (WCAG 2.4.7).
+.btn:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--mc-focus);
+    outline-offset: 2px;
+}

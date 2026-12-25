@@ -1,0 +1,36 @@
+{
+    "stylesheet": "client/custom/modules/mc-themes/css/mc-archive-dark.css",
+    "stylesheetIframe": "client/custom/modules/mc-themes/css/mc-archive-dark-iframe.css",
+    "stylesheetIframeFallback": "client/custom/modules/mc-themes/css/mc-archive-light-iframe.css",
+    "logo": "client/img/logo.svg",
+    "textColor": "#ede6da",
+    "chartGridColor": "#3a342c",
+    "chartTickColor": "#312b25",
+    "chartSuccessColor": "#7fb98a",
+    "chartColorList": [
+        "#e8735f",
+        "#8fb3d9",
+        "#e0b060",
+        "#7fb98a",
+        "#b59bd6",
+        "#f09a88",
+        "#7fb2c4",
+        "#c9a36b",
+        "#ada393"
+    ],
+    "chartColorAlternativeList": [
+        "#e8735f",
+        "#8fb3d9",
+        "#e0b060",
+        "#7fb98a",
+        "#b59bd6"
+    ],
+    "calendarColors": {
+        "": "#a58dc7a0",
+        "bg": "#312b25b3",
+        "Meeting": "#3d5f7d",
+        "Call": "#a82c22",
+        "Task": "#3f7a4b"
+    },
+    "isDark": true
+}

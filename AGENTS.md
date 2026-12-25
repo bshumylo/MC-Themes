@@ -6,7 +6,8 @@ These instructions are for all AI agents. Do not add a `CLAUDE.md`: Claude Code 
 ## Layout
 
 - `src/files/custom/Espo/Modules/McThemes`: backend (PHP, metadata, translations).
-- `src/files/client/custom/modules/mc-themes`: frontend.
+- `src/files/client/custom/modules/mc-themes/css`: built theme stylesheets.
+- `frontend/less`: theme colors (`<theme>/variables.less`) and shared rules.
 - `extension.json`: name, version and supported EspoCRM versions.
 - `tests`: tests.
 
@@ -14,6 +15,9 @@ These instructions are for all AI agents. Do not add a `CLAUDE.md`: Claude Code 
 
 - `npm ci --ignore-scripts --allow-git=all`: install the build tools. Do not change the global npm settings.
 - `node build --extension`: build the installable ZIP into `build/`.
+- `npm run css`: build the theme stylesheets from `frontend/less` with the core LESS sources in `site/`. Never edit the CSS in `src/files/client/custom/modules/mc-themes/css` by hand.
+- `npm run contrast`: check WCAG AA contrast of the built stylesheets.
+- `tests/live`: the CI install test (install, checks, screenshots, uninstall) on a clean EspoCRM 10.1.6.
 - PHP lint, PHPStan and PHPUnit run in GitHub Actions (`.github/workflows/ci.yml`) for PHP 8.3, 8.4 and 8.5.
 
 ## Code rules
