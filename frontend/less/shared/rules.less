@@ -131,3 +131,49 @@ select.form-control.native-select:open {
         }
     }
 }
+
+// The error pages 403 and 404. The core draws them from the templates errors/403.tpl
+// and errors/404.tpl (EspoCRM 10.1.6) straight into <body>; nothing else has
+// "h1.text-5em". The text comes from the core labels (Label Manager): the theme
+// changes only the look. The number takes the accent color of the theme, the card
+// is softer, and a decorative life ring makes the page friendlier.
+@mc-error-panel: ~'body > .container > .panel.block-center-md.margin-top-2x';
+
+@{mc-error-panel} {
+    margin-top: 12vh;
+    text-align: center;
+    border-color: var(--mc-error-card-border);
+    box-shadow: var(--mc-error-card-shadow);
+
+    > .panel-body {
+        padding: var(--40px);
+    }
+
+    > .panel-body > h1.text-5em.text-soft {
+        margin: 0 0 var(--18px);
+        color: var(--state-primary-text);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.03em;
+
+        // Font Awesome 6 Free "life-ring" from the core stylesheet. The empty
+        // alternative text hides it from screen readers: it is decoration only.
+        &::before {
+            content: "\f1cd" / "";
+            display: block;
+            width: calc(var(--1px) * 56);
+            height: calc(var(--1px) * 56);
+            margin: 0 auto var(--18px);
+            border-radius: 50%;
+            background-color: var(--state-primary-bg);
+            color: var(--state-primary-text);
+            font: 900 calc(var(--1px) * 26) / calc(var(--1px) * 56) 'Font Awesome 6 Free';
+            letter-spacing: 0;
+        }
+    }
+
+    > .panel-body > p.text-large {
+        max-width: 30ch;
+        margin: 0 auto;
+    }
+}

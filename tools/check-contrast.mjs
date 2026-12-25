@@ -43,6 +43,7 @@ const pairs = [
     ['warning text', 'state-warning-text', 'state-warning-bg', 4.5],
     ['info text', 'state-info-text', 'state-info-bg', 4.5],
     ['primary state text', 'state-primary-text', 'state-primary-bg', 4.5],
+    ['error page number and icon on panel', 'state-primary-text', 'panel-bg', 4.5],
     ['default label', 'label-color', 'label-default-bg', 4.5],
     ['primary panel', 'panel-primary-text', 'panel-primary-bg', 4.5],
     ['danger panel', 'panel-danger-text', 'panel-danger-bg', 4.5],
