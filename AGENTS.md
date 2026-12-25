@@ -1,6 +1,7 @@
 # MC Themes
 
-EspoCRM extension: a theme pack (Legacy: light, dark, auto; Youth: dark). The Legacy theme keeps its 1.0.0 ids (`McArchive*`, `mc-archive-*`): users store the theme id, so do not rename the ids on one shared stylesheet. Built on the official EspoCRM ext-template.
+EspoCRM extension: a theme pack (Legacy: light, dark, auto; Youth: dark) on one shared stylesheet. Built on the official EspoCRM ext-template.
+The Legacy theme keeps its 1.0.0 ids (`McArchive*`, `mc-archive-*`). Users store the theme id, so do not rename the ids.
 These instructions are for all AI agents. Do not add a `CLAUDE.md`: Claude Code would then stop reading this file.
 
 ## Layout

@@ -50,6 +50,7 @@ const pairs = [
     ['delete button badge', 'panel-bg', 'mc-danger-outline', 4.5],
     ['input border on panel', 'input-border', 'panel-bg', 3],
     ['input border on input', 'input-border', 'input-bg', 3],
+    ['focused field border on input', 'input-border-focus', 'input-bg', 3],
     ['focus ring on panel', 'mc-focus', 'panel-bg', 3],
     ['focus ring on page', 'mc-focus', 'body-bg', 3],
 ];
