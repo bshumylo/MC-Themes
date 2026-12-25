@@ -110,4 +110,18 @@ class ThemeFilesTest extends TestCase
             $this->assertStringContainsString('--input-box-shadow: none;', $css, $name);
         }
     }
+
+    /**
+     * The shared rules for the main action and the delete items are in every theme.
+     */
+    public function testActionRulesInEveryTheme(): void
+    {
+        foreach (self::THEMES as $theme => $expected) {
+            $css = (string) file_get_contents(self::FILES . '/client/custom/modules/mc-themes/css/' . $expected['file'] . '.css');
+
+            $this->assertStringContainsString('.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"])', $css, $theme);
+            $this->assertStringContainsString('.dropdown-menu > li > a:is([data-action="delete"], [data-action="quickRemove"], [data-action="remove"], [data-action="removeRelated"])', $css, $theme);
+            $this->assertStringContainsString('.modal-footer .btn-danger', $css, $theme);
+        }
+    }
 }

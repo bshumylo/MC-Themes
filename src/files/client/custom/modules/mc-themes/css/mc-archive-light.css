@@ -505,6 +505,98 @@ select.form-control.native-select:open {
 #navbar ul.tabs > li.active > a {
   box-shadow: inset var(--3px) 0 0 var(--mc-nav-active-marker);
 }
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]) {
+  color: var(--btn-primary-color);
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-border);
+}
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]):focus,
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]).focus {
+  color: var(--btn-primary-color);
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-border);
+}
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]):hover {
+  color: var(--btn-primary-color);
+  background-color: var(--btn-primary-hover-bg);
+  border-color: var(--btn-primary-hover-border);
+}
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]):active:hover,
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]).active:hover,
+.open > .dropdown-toggle.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]) {
+  color: var(--btn-primary-color);
+  background-color: var(--btn-primary-active-bg);
+  border-color: var(--btn-primary-active-border);
+}
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]):active,
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]).active,
+.open > .dropdown-toggle.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]) {
+  background-image: none;
+}
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]).disabled:hover,
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"])[disabled]:hover,
+fieldset[disabled] .main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]):hover {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-border);
+}
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]) .badge {
+  color: var(--btn-primary-bg);
+  background-color: var(--btn-primary-color);
+}
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]) > .fa,
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]) > .far,
+.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"]) > .fas {
+  color: inherit;
+}
+.dropdown-menu > li > a:is([data-action="delete"], [data-action="quickRemove"], [data-action="remove"], [data-action="removeRelated"]) {
+  color: var(--state-danger-text);
+}
+.dropdown-menu > li > a:is([data-action="delete"], [data-action="quickRemove"], [data-action="remove"], [data-action="removeRelated"]):hover,
+.dropdown-menu > li > a:is([data-action="delete"], [data-action="quickRemove"], [data-action="remove"], [data-action="removeRelated"]):focus {
+  color: var(--state-danger-text);
+  background-color: var(--state-danger-bg);
+}
+.dropdown-menu > li > a:is([data-action="delete"], [data-action="quickRemove"], [data-action="remove"], [data-action="removeRelated"]) .item-icon {
+  color: var(--state-danger-text) !important;
+}
+.modal-footer .btn-danger {
+  color: var(--btn-danger-color);
+  background-color: var(--btn-danger-bg);
+  border-color: var(--btn-danger-border);
+}
+.modal-footer .btn-danger:focus,
+.modal-footer .btn-danger.focus {
+  color: var(--btn-danger-color);
+  background-color: var(--btn-danger-bg);
+  border-color: var(--btn-danger-border);
+}
+.modal-footer .btn-danger:hover {
+  color: var(--btn-danger-color);
+  background-color: var(--btn-danger-hover-bg);
+  border-color: var(--btn-danger-hover-border);
+}
+.modal-footer .btn-danger:active:hover,
+.modal-footer .btn-danger.active:hover,
+.open > .dropdown-toggle.modal-footer .btn-danger {
+  color: var(--btn-danger-color);
+  background-color: var(--btn-danger-active-bg);
+  border-color: var(--btn-danger-active-border);
+}
+.modal-footer .btn-danger:active,
+.modal-footer .btn-danger.active,
+.open > .dropdown-toggle.modal-footer .btn-danger {
+  background-image: none;
+}
+.modal-footer .btn-danger.disabled:hover,
+.modal-footer .btn-danger[disabled]:hover,
+fieldset[disabled] .modal-footer .btn-danger:hover {
+  background-color: var(--btn-danger-bg);
+  border-color: var(--btn-danger-border);
+}
+.modal-footer .btn-danger .badge {
+  color: var(--btn-danger-bg);
+  background-color: var(--btn-danger-color);
+}
 body {
   --theme-name: McArchiveLight !important;
 }

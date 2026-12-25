@@ -10,7 +10,7 @@ Version **1.0.1** · EspoCRM **≥ 10.1.6** · PHP **≥ 8.3** · AGPL-3.0
 
 - **Legacy theme.** The name and the colors come from the design system of the tplegacy.net site: warm paper, dark ink and a vermilion seal. Three themes in the list: *Legacy · Light*, *Legacy · Dark* and *Legacy · Auto*. *Auto* follows the light or dark mode of the device and switches when the device switches.
 - **Youth theme.** *Youth*: the colors of the nwet.online site. Black page, dark top bar and side menu, purple buttons and active menu item, mint links. One mode: dark.
-- **Clear delete button.** The main button is filled. The delete button is an outline and fills only on hover, so the two buttons never look the same.
+- **Clear main and delete actions.** The main button, also "Create ..." on list pages, is filled. Delete items in menus are red. The delete button is an outline and fills on hover; in a confirmation dialog it is filled red.
 - **Readable.** Every main color pair passes WCAG 2.1 AA contrast. Keyboard users get a visible focus ring. Fields are flat, with a thin border and a colored ring when you click in them.
 - **Only official extension points.** The themes use the standard EspoCRM theme metadata and the core CSS variables. No core files are changed. The font is Inter, which EspoCRM already includes; icons stay Font Awesome.
 - **Clean uninstall.** When you remove the extension, the system, users, portals and lead capture forms that used an MC theme go back to a core theme.
@@ -53,6 +53,7 @@ Known limits:
 - *Legacy · Auto* tells EspoCRM that it is a light theme. In dark mode of the device, the code editors in Administration (formulas, templates) stay light, and chart labels in dashlets stay dark.
 - In *Legacy · Auto*, emails and rich text in view mode are always on a light background, so emails with their own colors stay readable. In the dark themes, an email with its own colors is shown on a light background, as in the core dark theme.
 - The themes load the core stylesheet of your EspoCRM. After an EspoCRM upgrade, a browser can keep the old core stylesheet for a while. A hard refresh (Ctrl+F5) loads the new one.
+- The filled "Create ..." button and the red delete items are found by the action names of the core (create, quickCreate, delete, quickRemove, remove, removeRelated). If a new EspoCRM version changes them, these items look as in the core theme again. Buttons of other extensions get the colors only if they use the same actions.
 
 ## Security
 
