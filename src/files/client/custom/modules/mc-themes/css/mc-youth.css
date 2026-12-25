@@ -559,43 +559,48 @@ fieldset[disabled] .main-header-manu-action.btn-default:is([data-action="create"
 .dropdown-menu > li > a:is([data-action="delete"], [data-action="quickRemove"], [data-action="remove"], [data-action="removeRelated"]) .item-icon {
   color: var(--state-danger-text) !important;
 }
-.modal-footer .btn-danger {
+.dialog-confirm .modal-footer .btn-danger {
   color: var(--btn-danger-color);
   background-color: var(--btn-danger-bg);
   border-color: var(--btn-danger-border);
 }
-.modal-footer .btn-danger:focus,
-.modal-footer .btn-danger.focus {
+.dialog-confirm .modal-footer .btn-danger:focus,
+.dialog-confirm .modal-footer .btn-danger.focus {
   color: var(--btn-danger-color);
   background-color: var(--btn-danger-bg);
   border-color: var(--btn-danger-border);
 }
-.modal-footer .btn-danger:hover {
+.dialog-confirm .modal-footer .btn-danger:hover {
   color: var(--btn-danger-color);
   background-color: var(--btn-danger-hover-bg);
   border-color: var(--btn-danger-hover-border);
 }
-.modal-footer .btn-danger:active:hover,
-.modal-footer .btn-danger.active:hover,
-.open > .dropdown-toggle.modal-footer .btn-danger {
+.dialog-confirm .modal-footer .btn-danger:active:hover,
+.dialog-confirm .modal-footer .btn-danger.active:hover,
+.open > .dropdown-toggle.dialog-confirm .modal-footer .btn-danger {
   color: var(--btn-danger-color);
   background-color: var(--btn-danger-active-bg);
   border-color: var(--btn-danger-active-border);
 }
-.modal-footer .btn-danger:active,
-.modal-footer .btn-danger.active,
-.open > .dropdown-toggle.modal-footer .btn-danger {
+.dialog-confirm .modal-footer .btn-danger:active,
+.dialog-confirm .modal-footer .btn-danger.active,
+.open > .dropdown-toggle.dialog-confirm .modal-footer .btn-danger {
   background-image: none;
 }
-.modal-footer .btn-danger.disabled:hover,
-.modal-footer .btn-danger[disabled]:hover,
-fieldset[disabled] .modal-footer .btn-danger:hover {
+.dialog-confirm .modal-footer .btn-danger.disabled:hover,
+.dialog-confirm .modal-footer .btn-danger[disabled]:hover,
+fieldset[disabled] .dialog-confirm .modal-footer .btn-danger:hover {
   background-color: var(--btn-danger-bg);
   border-color: var(--btn-danger-border);
 }
-.modal-footer .btn-danger .badge {
+.dialog-confirm .modal-footer .btn-danger .badge {
   color: var(--btn-danger-bg);
   background-color: var(--btn-danger-color);
+}
+.dialog-confirm .modal-footer .btn-danger.disabled:hover,
+.dialog-confirm .modal-footer .btn-danger[disabled]:hover,
+fieldset[disabled] .dialog-confirm .modal-footer .btn-danger:hover {
+  color: var(--btn-danger-color);
 }
 body {
   --theme-name: McYouth !important;

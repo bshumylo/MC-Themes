@@ -109,9 +109,10 @@ select.form-control.native-select:open {
     }
 }
 
-// In a confirmation dialog the delete button is the main action, so it is filled.
-// Everywhere else it stays an outline (see .btn-danger above).
-.modal-footer .btn-danger {
+// In a confirmation dialog (the core Ui.confirm, class "dialog-confirm") the red
+// button is the main action, so it is filled. Other modals also use the danger
+// style for their main button (Select, Update, Export...): those stay an outline.
+.dialog-confirm .modal-footer .btn-danger {
     .button-variant-espo(
         var(--btn-danger-color);
         var(--btn-danger-bg);
@@ -121,4 +122,12 @@ select.form-control.native-select:open {
         var(--btn-danger-hover-border);
         var(--btn-danger-active-border)
     );
+
+    &.disabled,
+    &[disabled],
+    fieldset[disabled] & {
+        &:hover {
+            color: var(--btn-danger-color);
+        }
+    }
 }

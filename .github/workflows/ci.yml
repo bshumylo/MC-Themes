@@ -231,7 +231,7 @@ jobs:
           grep -q 'Uninstall the "MC Themes" extension first' "$RUNNER_TEMP/guard.log"
           php command.php extension --list > "$RUNNER_TEMP/list.log"
           grep -q "Name: MC Themes" "$RUNNER_TEMP/list.log"
-          ! grep -q "Name: Theme Pack" "$RUNNER_TEMP/list.log"
+          if grep -q "Name: Theme Pack" "$RUNNER_TEMP/list.log"; then echo "::error::Theme Pack was installed next to MC Themes"; exit 1; fi
           php command.php extension -u --name="MC Themes"
           test ! -d client/custom/modules/mc-themes
           php command.php extension --list | grep -q "No extensions."

@@ -121,7 +121,7 @@ class ThemeFilesTest extends TestCase
 
             $this->assertStringContainsString('.main-header-manu-action.btn-default:is([data-action="create"], [data-action="quickCreate"])', $css, $theme);
             $this->assertStringContainsString('.dropdown-menu > li > a:is([data-action="delete"], [data-action="quickRemove"], [data-action="remove"], [data-action="removeRelated"])', $css, $theme);
-            $this->assertStringContainsString('.modal-footer .btn-danger', $css, $theme);
+            $this->assertStringContainsString('.dialog-confirm .modal-footer .btn-danger', $css, $theme);
         }
     }
 }

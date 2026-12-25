@@ -10,7 +10,7 @@
 - Theme names are translated: Ukrainian *Спадщина* and *Молодь*, Polish *Dziedzictwo* and *Młodzież*.
 - *Youth*: the top bar and the side menu are dark (#202326), as the nwet.online header. A purple part of a logo is now visible, and entity icon colors keep 3:1 contrast. The active menu item is dark purple with a purple stripe on the left.
 - The main action of a list page ("Create ...") is a filled primary button in all themes.
-- Delete items in menus (record, row, mass action, relationship) are red, with a red tint on hover. In a confirmation dialog the delete button is filled red; elsewhere it stays an outline.
+- Delete items in menus (record, row, mass action, relationship) are red, with a red tint on hover. In a confirmation dialog the red button is filled; elsewhere, other modals included, it stays an outline.
 - Fields in all themes are flat: a thin border, no inset shadow, and a colored ring on focus.
 
 ### Fixed
