@@ -6,6 +6,8 @@ English · [Українська](README.uk.md)
 
 EspoCRM **≥ 10.1.6** · PHP **≥ 8.3** · AGPL-3.0
 
+<img width="1200" alt="Theme Pack: one EspoCRM screen in the Legacy theme on the left and the Youth theme on the right" src="docs/images/theme-pack-cover.png" />
+
 ## What it does
 
 - **Legacy theme.** Warm paper, dark ink and a vermilion seal. Three themes in the list: *Legacy · Light*, *Legacy · Dark* and *Legacy · Auto*. *Auto* follows the light or dark mode of the device and switches when the device switches.
